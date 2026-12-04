@@ -1,0 +1,185 @@
+---
+import { ContinueAction } from '@/components/landing/continue';
+import { GitHubLink } from '@/components/landing/GitHubLink';
+import { getPhases } from '@/lib/lab-data';
+import { serialiseLessons } from '@/lib/landing';
+import { docsRoute, repoUrl } from '@/lib/shared';
+
+const lessons = serialiseLessons(getPhases());
+
+const links = [
+  { href: '/#fase', label: 'Fase', spy: 'fase', n: '01' },
+  { href: '/#jalur', label: 'Jalur belajar', spy: 'jalur', n: '02' },
+  { href: '/#latihan', label: 'Latihan', spy: 'latihan', n: '03' },
+  { href: '/#proyek', label: 'Proyek', spy: 'proyek', n: '04' },
+  { href: docsRoute, label: 'Dokumentasi', n: '05' },
+];
+---
+
+<header data-site-nav class="lab-nav" transition:persist="site-nav">
+  <div class="mx-auto flex w-full max-w-6xl items-center gap-5 px-5">
+    <div class="lab-nav__bar min-w-0 flex-1">
+      <a href="/" class="lab-wordmark flex shrink-0 items-baseline gap-2" aria-label="LearnRust, beranda">
+        <span class="text-[15px] font-semibold tracking-tight">LearnRust</span>
+        <span class="lab-wordmark__caret" aria-hidden="true">_</span>
+        <span class="lab-nav__tagline hidden font-mono text-[12px] text-[var(--lab-muted)] xl:inline"
+          >rust learning lab</span
+        >
+      </a>
+
+      <nav data-nav-links aria-label="Navigasi utama" class="lab-nav__links ml-1">
+        <ul class="flex items-center gap-4 text-[13px] text-[var(--lab-muted)] xl:gap-5">
+          {
+            links.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  data-nav-link
+                  {...(item.spy ? { 'data-spy': item.spy } : {})}
+                  class="transition-colors hover:text-[var(--lab-ink)] focus-visible:text-[var(--lab-ink)] aria-[current=true]:text-[var(--lab-ink)]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <span data-nav-indicator class="lab-nav__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-1">
+        <button
+          type="button"
+          data-palette-open
+          class="lab-touch-target mr-1 hidden items-center gap-2 rounded-md border border-transparent px-2 py-1.5 text-[12px] text-[var(--lab-muted)] transition-colors hover:border-[var(--lab-border)] hover:text-[var(--lab-ink)] lg:inline-flex"
+          aria-label="Cari di dokumentasi"
+        >
+          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <span>Cari</span>
+          <kbd class="lab-kbd" data-search-key>Ctrl K</kbd>
+        </button>
+
+        <GitHubLink client:idle href={repoUrl} />
+
+        <button
+          type="button"
+          data-theme-toggle
+          class="lab-touch-target relative inline-flex size-8 items-center justify-center rounded-md text-[var(--lab-muted)] transition-colors hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
+          aria-label="Ganti tema terang atau gelap"
+        >
+          <span class="lab-theme-icon" data-theme-icon="sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path>
+            </svg>
+          </span>
+          <span class="lab-theme-icon" data-theme-icon="moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div class="ml-1 hidden md:block">
+          <ContinueAction
+            client:idle
+            lessons={lessons}
+            href={docsRoute}
+            label="Mulai belajar"
+            size="sm"
+            className="!h-8 !rounded-md !px-3 !text-[13px]"
+          />
+        </div>
+
+        <button
+          type="button"
+          data-menu-toggle
+          class="lab-touch-target ml-0.5 inline-flex size-9 flex-col items-center justify-center gap-[3px] rounded-md text-[var(--lab-muted)] hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)] md:hidden"
+          aria-expanded="false"
+          aria-controls="nav-sheet"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="lab-menu-line"></span>
+          <span class="lab-menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <span data-nav-progress class="lab-nav__progress" aria-hidden="true"></span>
+
+  <div data-nav-sheet id="nav-sheet" class="lab-sheet" hidden>
+    <div class="flex items-center justify-between border-b border-[var(--lab-border)] px-5 py-3">
+      <span class="font-mono text-[12px] text-[var(--lab-muted)]">menu</span>
+      <button
+        type="button"
+        data-sheet-close
+        class="lab-touch-target inline-flex size-11 items-center justify-center rounded-md text-[var(--lab-muted)] hover:bg-[var(--lab-surface)]"
+        aria-label="Tutup menu"
+      >
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div data-sheet-panel class="flex-1 overflow-y-auto px-5 py-4">
+      <nav aria-label="Navigasi seluler">
+        <ul class="divide-y divide-[var(--lab-border)]">
+          {
+            links.map((item) => (
+              <li data-sheet-item>
+                <a href={item.href} class="flex items-baseline gap-3 py-3" data-nav-link>
+                  <span class="font-mono text-[12px] text-[var(--lab-muted)]">{item.n}</span>
+                  <span class="text-[30px] leading-tight font-medium tracking-tight">{item.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div data-sheet-item class="mt-6 flex flex-col gap-2">
+        <button
+          type="button"
+          data-palette-open
+          class="lab-touch-target flex items-center justify-between rounded-lg border border-[var(--lab-border)] px-3 py-3 text-[14px]"
+        >
+          <span>Cari dokumentasi</span>
+          <kbd class="lab-kbd">⌘K</kbd>
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-theme-toggle
+            class="lab-touch-target inline-flex flex-1 items-center gap-2 rounded-lg border border-[var(--lab-border)] px-3 py-3 text-[14px]"
+          >
+            <span class="relative inline-block size-4 shrink-0">
+            <span class="lab-theme-icon" data-theme-icon="sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path>
+              </svg>
+            </span>
+            <span class="lab-theme-icon" data-theme-icon="moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path>
+              </svg>
+            </span>
+            </span>
+            <span class="lab-nav__tagline-label">Ganti tema</span>
+          </button>
+          <a
+            href={repoUrl}
+            class="lab-touch-target inline-flex items-center gap-2 rounded-lg border border-[var(--lab-border)] px-3 py-3 text-[14px]"
+          >
+            <span aria-hidden="true">↗</span> GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -7,7 +7,7 @@ export function GitHubLink({ href }: { href: string }) {
         <TooltipTrigger asChild>
           <a
             href={href}
-            className="inline-flex size-8 items-center justify-center rounded-md text-[var(--lab-muted)] transition-colors hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
+            className="lab-touch-target inline-flex size-8 items-center justify-center rounded-md text-[var(--lab-muted)] transition-colors hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
             aria-label="Repositori LearnRust di GitHub"
           >
             <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-current">
