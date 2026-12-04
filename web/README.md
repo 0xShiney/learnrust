@@ -39,9 +39,51 @@ Never edit generated pages: change the Rust source or the Markdown in
   is used once, as a deliberate contrast.
 - **Content first.** The hero is short, the curriculum list is dense, and there
   are no testimonial, pricing, or logo sections because the project has none.
-- **Static by default.** The landing page ships no React except the CTA buttons,
-  the GitHub tooltip, and the FAQ accordion. The code sample is static markup so
-  it is visible before any JavaScript runs.
+- **Static by default, animated on top.** The landing page ships React only for
+  the two CTA buttons, the GitHub tooltip, and the FAQ accordion. Everything
+  else is markup: the code sample, the phase map, the terminal blocks and the
+  real output are in the HTML before any script runs. Page motion is GSAP in
+  plain TS modules (`src/scripts/motion/`), added as a single deferred bundle
+  that runs after `astro:page-load`; React islands keep using `motion` for
+  press and layout states. The two engines never share an element.
+- **Motion has a job.** Every animation answers one question: what changed,
+  where did it come from, did my click land. Micro 120–180ms, UI 200–300ms,
+  entrances 500–700ms, nothing past 800ms. Only `transform`, `opacity` and
+  `clip-path` are animated. No gradients, glass, glow, blur decoration or
+  scroll hijacking; anchors keep native scrolling so `scroll-mt` and the docs
+  behave the same. `prefers-reduced-motion` gets the finished state, not a
+  slower version of the animation.
+- **One easing.** `0.16, 1, 0.3, 1` is `EASE_OUT` in `lib/ease.ts`, `--ease-out`
+  in CSS, and the GSAP `CustomEase` named `lab-out`.
+- **Fonts are self-hosted with `font-display: optional`.** Geist, JetBrains
+  Mono and Instrument Serif are preloaded from `public/fonts/`. `optional`
+  means the face is chosen once, before first paint: a slow first load keeps
+  the width-matched fallback instead of reflowing the hero a second later,
+  which is what keeps CLS at 0. The full reasoning is in `MOTION-NOTES.md`.
+- **Search loads on demand.** The ⌘K palette is a dynamic import plus the same
+  static Fumadocs index the docs dialog uses; none of it is in the landing
+  page's initial JavaScript.
+
+## Motion map
+
+| File | What it owns |
+| --- | --- |
+| `scripts/motion/index.ts` | plugin registration, `astro:page-load` init, `astro:before-swap` teardown |
+| `scripts/motion/tokens.ts` | durations, the shared easing, `CustomEase` registration |
+| `scripts/motion/nav.ts` | condense on scroll, magic line, scrollspy, mobile sheet, loading bar |
+| `scripts/motion/hero.ts` | hero entrance, code-window typing and replay |
+| `scripts/motion/reveal.ts` | `[data-reveal]`, `[data-reveal-stagger]`, `[data-split]`, `[data-rule]`, stat masks |
+| `scripts/motion/rail.ts` | the four lesson steps: line scrub and active step |
+| `scripts/motion/paths.ts` | phase map highlight per path |
+| `scripts/motion/typed.ts` | the four validation commands typed in order |
+| `scripts/motion/progress.ts` | lesson ticks from `learnrust:progress:v1` |
+| `scripts/motion/theme.ts` | theme toggle, View Transition sweep, meta colour |
+| `scripts/motion/copy.ts` | every copy button on the page |
+| `scripts/motion/footer.ts` | footer wordmark letters |
+| `scripts/palette.ts` | the ⌘K palette, loaded on first use |
+
+Markup asks for behaviour with attributes (`data-reveal`, `data-split`,
+`data-code-play`, `data-typed`), so the `.astro` files stay readable.
 
 ## beUI components
 

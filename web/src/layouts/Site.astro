@@ -1,8 +1,11 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
-import { docsRoute, repoUrl } from '@/lib/shared';
-import { GitHubLink } from '@/components/landing/GitHubLink';
+import Footer from '@/components/landing/Footer.astro';
+import Navbar from '@/components/landing/Navbar.astro';
+import { appName } from '@/lib/shared';
+// The three faces used above the fold are preloaded so they are ready before
+// the first frame; the @font-face rules are in global.css.
 
 interface Props {
   title: string;
@@ -11,13 +14,15 @@ interface Props {
 
 const { title, description } = Astro.props;
 
-const nav = [
-  { href: '/#fase', label: 'Fase' },
-  { href: '/#jalur', label: 'Jalur belajar' },
-  { href: '/#latihan', label: 'Latihan' },
-  { href: '/#proyek', label: 'Proyek' },
-  { href: `${docsRoute}`, label: 'Dokumentasi' },
-];
+// Absolute URLs need a deployment origin. Set `SITE_URL` at build time; the
+// relative path is still emitted without it so previews keep working.
+const ogImage = Astro.site ? new URL('/og/index.webp', Astro.site).href : '/og/index.webp';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const buildDate = new Intl.DateTimeFormat('id-ID', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+}).format(new Date());
 ---
 
 <!doctype html>
@@ -26,28 +31,55 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="LearnRust: materi Rust berbahasa Indonesia" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#fbfaf7" />
     <meta name="generator" content={Astro.generator} />
+
     <script is:inline>
-      // Same key and class as the Fumadocs provider, so the landing page and the
-      // docs never disagree about the theme.
+      // Runs before the first paint: theme class, the `js` flag the motion CSS
+      // keys off, and a failsafe so content cannot stay hidden if the animation
+      // bundle never initialises.
       (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let dark = false;
         try {
           const stored = localStorage.getItem('theme');
-          const dark =
+          dark =
             stored === 'dark' ||
             (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.classList.toggle('dark', dark);
+          root.classList.toggle('dark', dark);
         } catch {}
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121110' : '#fbfaf7');
+        window.setTimeout(() => {
+          if (!root.classList.contains('motion-ready')) root.classList.add('motion-failed');
+        }, 2500);
+        document.addEventListener('astro:after-swap', () => root.classList.add('js'));
       })();
     </script>
     <ClientRouter />
   </head>
-  <body class="min-h-screen antialiased">
+  <body id="top" class="min-h-screen antialiased">
     <a
       href="#konten"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--lab-ink)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--lab-bg)]"
@@ -55,178 +87,20 @@ const nav = [
       Lewati ke konten
     </a>
 
-    <header
-      transition:persist="site-nav"
-      class="sticky top-0 z-30 border-b border-[var(--lab-border)] bg-[var(--lab-bg)]/90 backdrop-blur-[2px]"
-    >
-      <div class="mx-auto flex h-14 max-w-6xl items-center gap-6 px-5">
-        <a href="/" class="flex items-baseline gap-2" aria-label="LearnRust, beranda">
-          <span class="text-[15px] font-semibold tracking-tight">LearnRust</span>
-          <span class="hidden font-mono text-[11px] text-[var(--lab-muted)] sm:inline"
-            >rust learning lab</span
-          >
-        </a>
+    {/* Route-change indicator: a thin rust line while ClientRouter fetches the
+        next page. Decorative, so hidden from assistive tech. */}
+    <div data-nav-loading class="lab-nav__loading" aria-hidden="true"></div>
 
-        <nav aria-label="Navigasi utama" class="hidden md:block">
-          <ul class="flex items-center gap-5 text-[13px] text-[var(--lab-muted)]">
-            {
-              nav.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="transition-colors hover:text-[var(--lab-ink)] focus-visible:text-[var(--lab-ink)]"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-
-        <div class="ml-auto flex items-center gap-1">
-          <GitHubLink client:idle href={repoUrl} />
-          <button
-            type="button"
-            data-theme-toggle
-            class="rounded-md p-2 text-[var(--lab-muted)] transition-colors hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
-            aria-label="Ganti tema terang atau gelap"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4 dark:hidden">
-              <path
-                fill="currentColor"
-                d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM22 11a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2h1ZM4 11a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h1Zm14.95-6.36a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.41l.71-.71a1 1 0 0 1 1.41 0ZM7.17 15.42a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.7-.71a1 1 0 0 1 1.42 0Zm11.78 2.12a1 1 0 0 1-1.41 0l-.71-.7a1 1 0 0 1 1.41-1.42l.71.71a1 1 0 0 1 0 1.41ZM7.17 8.58a1 1 0 0 1-1.42 0l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1 0 1.42Z"
-              ></path>
-            </svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="hidden size-4 dark:block">
-              <path
-                fill="currentColor"
-                d="M21.3 14.5a1 1 0 0 0-1.2-1.3 7 7 0 0 1-8.3-8.3 1 1 0 0 0-1.3-1.2A9 9 0 1 0 21.3 14.5Z"
-              ></path>
-            </svg>
-          </button>
-          <a
-            href={docsRoute}
-            class="ml-1 inline-flex h-9 items-center rounded-md bg-[var(--lab-accent)] px-3.5 text-[13px] font-medium text-[var(--lab-accent-ink)] transition-opacity hover:opacity-90"
-          >
-            Mulai belajar
-          </a>
-          <details class="relative md:hidden">
-            <summary
-              class="ml-0.5 cursor-pointer list-none rounded-md p-2 text-[var(--lab-muted)] hover:bg-[var(--lab-surface)]"
-              aria-label="Buka menu navigasi"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">
-                <path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"></path>
-              </svg>
-            </summary>
-            <ul
-              class="absolute right-0 top-11 w-48 rounded-lg border border-[var(--lab-border)] bg-[var(--lab-card)] p-1.5 text-sm shadow-sm"
-            >
-              {
-                nav.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      class="block rounded px-2.5 py-2 text-[var(--lab-muted)] hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-        </div>
-      </div>
-    </header>
+    <Navbar />
 
     <main id="konten">
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-[var(--lab-border)]">
-      <div
-        class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 text-[13px] text-[var(--lab-muted)] sm:flex-row sm:justify-between"
-      >
-        <div class="max-w-xs space-y-2">
-          <p class="font-medium text-[var(--lab-ink)]">LearnRust</p>
-          <p>
-            Materi, latihan, dan proyek Rust berbahasa Indonesia. Setiap contoh dikompilasi
-            sebelum repo ini dianggap selesai.
-          </p>
-          <p class="font-mono text-[11px]">MIT OR Apache-2.0</p>
-        </div>
-        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
-          <div class="space-y-2">
-            <p class="font-medium text-[var(--lab-ink)]">Belajar</p>
-            <ul class="space-y-1.5">
-              <li><a class="hover:text-[var(--lab-ink)]" href={docsRoute}>Dokumentasi</a></li>
-              <li><a class="hover:text-[var(--lab-ink)]" href="/#fase">Fase 00 sampai 15</a></li>
-              <li><a class="hover:text-[var(--lab-ink)]" href="/#jalur">Jalur belajar</a></li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <p class="font-medium text-[var(--lab-ink)]">Praktik</p>
-            <ul class="space-y-1.5">
-              <li><a class="hover:text-[var(--lab-ink)]" href="/#latihan">Latihan</a></li>
-              <li><a class="hover:text-[var(--lab-ink)]" href="/#proyek">Proyek</a></li>
-              <li>
-                <a
-                  class="hover:text-[var(--lab-ink)]"
-                  href={`${docsRoute}/referensi/glossary`}>Glosarium</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <p class="font-medium text-[var(--lab-ink)]">Repo</p>
-            <ul class="space-y-1.5">
-              <li>
-                <a
-                  class="hover:text-[var(--lab-ink)]"
-                  href="https://github.com/0xShiney/learnrust">GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  class="hover:text-[var(--lab-ink)]"
-                  href="https://github.com/0xShiney/learnrust/blob/main/README.md"
-                  >README</a
-                >
-              </li>
-              <li>
-                <a
-                  class="hover:text-[var(--lab-ink)]"
-                  href="https://github.com/0xShiney/learnrust/blob/main/LICENSE-MIT"
-                  >Lisensi</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div
-        class="mx-auto max-w-6xl border-t border-[var(--lab-border)] px-5 py-5 font-mono text-[11px] text-[var(--lab-muted)]"
-      >
-        Dibangun dengan Astro dan Fumadocs. Komponen antarmuka dari
-        <a class="underline decoration-[var(--lab-border)] hover:text-[var(--lab-ink)]" href="https://beui.dev"
-          >beUI</a
-        > (MIT).
-      </div>
-    </footer>
+    <Footer buildDate={buildDate} />
 
     <script>
-      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
-      toggles.forEach((button) => {
-        button.addEventListener('click', () => {
-          const dark = !document.documentElement.classList.contains('dark');
-          document.documentElement.classList.toggle('dark', dark);
-          try {
-            localStorage.setItem('theme', dark ? 'dark' : 'light');
-          } catch {}
-        });
-      });
+      import '@/scripts/motion';
     </script>
   </body>
 </html>

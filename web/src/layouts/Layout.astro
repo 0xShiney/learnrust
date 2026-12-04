@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import { appName } from '@/lib/shared';
 
 interface Props {
   title: string;
@@ -9,19 +10,53 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
+const ogImage = image && Astro.site ? new URL(image, Astro.site).href : image;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 ---
 
-<html lang="en" transition:animate="none">
+<html lang="id" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {image && <meta property="og:image" content={image} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta name="theme-color" content="#fbfaf7" />
+
+    <script is:inline>
+      // Same key and class as the landing page and the Fumadocs provider, set
+      // before the first paint so a docs page never flashes the wrong theme.
+      (() => {
+        const root = document.documentElement;
+        let dark = false;
+        try {
+          const stored = localStorage.getItem('theme');
+          dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', dark);
+        } catch {}
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121110' : '#fbfaf7');
+      })();
+    </script>
     <ClientRouter />
   </head>
-  <body class="flex flex-col min-h-screen">
+  <body class="flex min-h-screen flex-col">
     <slot />
   </body>
 </html>
