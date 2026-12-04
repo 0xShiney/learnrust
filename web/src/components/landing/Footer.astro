@@ -1,0 +1,153 @@
+---
+import { execSync } from 'node:child_process';
+import { getStats, repoRoot } from '@/lib/lab-data';
+import { docsRoute, repoUrl } from '@/lib/shared';
+
+interface Props {
+  /** Shown in the build strip; formatted by the caller so the date is stable. */
+  buildDate: string;
+}
+
+const { buildDate } = Astro.props;
+const stats = getStats();
+
+/** Short commit hash at build time. A repo export without git still builds. */
+function shortSha(): string {
+  try {
+    return execSync('git rev-parse --short HEAD', { cwd: repoRoot, encoding: 'utf8' }).trim();
+  } catch {
+    return 'tanpa git';
+  }
+}
+
+const sha = shortSha();
+
+const columns = [
+  {
+    title: 'Belajar',
+    links: [
+      { label: 'Dokumentasi', href: docsRoute },
+      { label: 'Fase 00–15', href: '/#fase' },
+      { label: 'Jalur belajar', href: '/#jalur' },
+    ],
+  },
+  {
+    title: 'Praktik',
+    links: [
+      { label: 'Latihan', href: '/#latihan' },
+      { label: 'Proyek', href: '/#proyek' },
+    ],
+  },
+  {
+    title: 'Referensi',
+    links: [
+      { label: 'Cheatsheet', href: `${docsRoute}/referensi/cheatsheet` },
+      { label: 'Pesan error compiler', href: `${docsRoute}/referensi/compiler-errors` },
+      { label: 'Glosarium', href: `${docsRoute}/referensi/glossary` },
+      { label: 'Tautan', href: `${docsRoute}/referensi/tautan` },
+    ],
+  },
+  {
+    title: 'Repo',
+    links: [
+      { label: 'GitHub', href: repoUrl, external: true },
+      { label: 'Issues', href: `${repoUrl}/issues`, external: true },
+      { label: 'Kontribusi', href: `${docsRoute}/tentang/kontribusi` },
+      { label: 'Lisensi', href: `${docsRoute}/tentang/lisensi` },
+    ],
+  },
+];
+
+const letters = [...'LearnRust'];
+---
+
+<footer class="mt-24 border-t border-[var(--lab-border)]">
+  <div class="mx-auto max-w-6xl px-5 pt-12">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)]">
+      <div class="max-w-xs space-y-3" data-reveal>
+        <p class="text-[15px] font-medium">LearnRust</p>
+        <p class="text-[13px] leading-relaxed text-[var(--lab-muted)]">
+          Materi, latihan, dan proyek Rust berbahasa Indonesia. Setiap contoh dikompilasi sebelum
+          repo ini dianggap selesai.
+        </p>
+        <div class="flex items-center gap-2 pt-1">
+          <button
+            type="button"
+            data-theme-toggle
+            class="lab-touch-target inline-flex items-center gap-2 rounded-md border border-[var(--lab-border)] px-2.5 py-1.5 text-[12px] text-[var(--lab-muted)] transition-colors hover:border-[var(--lab-ink)] hover:text-[var(--lab-ink)]"
+          >
+            <span class="relative inline-block size-4">
+              <span class="lab-theme-icon" data-theme-icon="sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path>
+                </svg>
+              </span>
+              <span class="lab-theme-icon" data-theme-icon="moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path>
+                </svg>
+              </span>
+            </span>
+            Ganti tema
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-4" data-reveal-stagger>
+        {
+          columns.map((column) => (
+            <div>
+              <p class="font-mono text-[12px] text-[var(--lab-muted)]">{column.title}</p>
+              <ul class="mt-2.5 space-y-1.5 text-[13px]">
+                {column.links.map((link) => (
+                  <li>
+                    <a
+                      class="lab-link"
+                      href={link.href}
+                      {...(link.external ? { rel: 'noopener', target: '_blank' } : {})}
+                    >
+                      {link.label}
+                      <span class="lab-link__arrow" data-arrow={link.external ? 'exit' : 'enter'} aria-hidden="true">
+                        {link.external ? '↗' : '→'}
+                      </span>
+                      {link.external ? <span class="sr-only">(situs lain)</span> : null}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <p
+      class="mt-10 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--lab-border)] pt-4 font-mono text-[12px] text-[var(--lab-muted)]"
+    >
+      <span>edition 2024</span>
+      <span aria-hidden="true">·</span>
+      <span>rustc ≥ 1.85</span>
+      <span aria-hidden="true">·</span>
+      <span>{stats.examples} example</span>
+      <span aria-hidden="true">·</span>
+      <span>dibangun {buildDate}</span>
+      <span aria-hidden="true">·</span>
+      <span>{sha}</span>
+    </p>
+  </div>
+
+  <a href="#top" class="lab-foot-wordmark mt-8" data-foot-wordmark aria-label="Kembali ke atas halaman">
+    {
+      letters.map((letter, index) => (
+        <span data-foot-letter={index} aria-hidden="true">
+          {letter}
+        </span>
+      ))
+    }
+  </a>
+
+  <div class="mx-auto max-w-6xl px-5 py-5">
+    <p class="font-mono text-[12px] text-[var(--lab-muted)]">Dibangun dengan Astro dan Fumadocs. Komponen antarmuka dari <a class="lab-link" href="https://beui.dev" rel="noopener" target="_blank">beUI</a> (MIT). Materi berlisensi MIT OR Apache-2.0.</p>
+  </div>
+</footer>

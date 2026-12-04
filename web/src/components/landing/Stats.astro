@@ -6,11 +6,18 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<dl class="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+{/* The numbers are correct in the HTML and are never counted up: a statistic
+    that is briefly wrong is worse than one that does not animate. The value
+    rises out of a mask instead. */}
+<dl class="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4" data-reveal-stagger>
   {
     items.map((item) => (
       <div class="border-t border-[var(--lab-border)] pt-3">
-        <dd class="font-mono text-[26px] leading-none tracking-tight">{item.value}</dd>
+        <dd class="font-mono text-[26px] leading-none tracking-tight">
+          <span class="lab-stat-mask">
+            <span class="lab-stat" data-stat-value>{item.value}</span>
+          </span>
+        </dd>
         <dt class="mt-2 text-[12px] leading-snug text-[var(--lab-muted)]">{item.label}</dt>
       </div>
     ))

@@ -1,0 +1,89 @@
+---
+import { PrimaryCta } from '@/components/landing/continue';
+import { getPhases } from '@/lib/lab-data';
+import { serialiseLessons } from '@/lib/landing';
+import { docsRoute, repoUrl } from '@/lib/shared';
+
+const lessons = serialiseLessons(getPhases());
+const command = 'cargo run --example hello1';
+---
+
+<section class="border-t border-[var(--lab-border)]" aria-labelledby="mulai-sekarang">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
+    <div>
+      <h2
+        id="mulai-sekarang"
+        class="max-w-md text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[36px]"
+        data-split
+      >
+        Mulai dengan satu perintah.
+      </h2>
+      <p class="mt-4 max-w-md text-[15px] leading-[1.7] text-[var(--lab-muted)]" data-reveal>
+        Pasang rustup, jalankan contoh pertama, lalu baca kenapa outputnya begitu. Tidak perlu editor
+        khusus, dan tidak perlu database sampai fase 13.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-2.5" data-reveal>
+        <PrimaryCta
+          client:idle
+          lessons={lessons}
+          href={`${docsRoute}/mulai`}
+          label="Mulai dari fase 00"
+          size="lg"
+          className="!rounded-lg"
+        />
+        <a
+          href={repoUrl}
+          rel="noopener"
+          target="_blank"
+          class="lab-btn lab-btn--secondary !h-12 !rounded-lg !px-6 !text-base"
+        >
+          Repo di GitHub<span class="sr-only"> (situs lain)</span>
+        </a>
+      </div>
+
+      <p class="mt-8 font-mono text-[12px] text-[var(--lab-muted)]">
+        edition 2024 · rustc ≥ 1.85 · MIT OR Apache-2.0
+      </p>
+    </div>
+
+    <div class="lab-code" data-reveal>
+      <div class="flex items-center justify-between border-b border-[var(--lab-border)] px-3 py-2">
+        <span class="font-mono text-[12px] text-[var(--lab-muted)]">terminal</span>
+        <button
+          type="button"
+          class="lab-copy relative inline-flex size-7 items-center justify-center rounded text-[var(--lab-muted)] hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
+          data-copy={command}
+          data-copy-label="Perintah tersalin"
+          aria-label="Salin perintah"
+        >
+          <span class="lab-copy__icon" data-icon="copy" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="9" y="9" width="11" height="11" rx="1.5"></rect>
+              <path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"></path>
+            </svg>
+          </span>
+          <span class="lab-copy__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m5 13 4 4L19 7"></path>
+            </svg>
+          </span>
+          <span class="sr-only" data-copy-live aria-live="polite"></span>
+        </button>
+      </div>
+      <div class="lab-code__pre" data-code-play data-typing>
+        <p class="font-mono text-[12.5px] leading-[1.9]">
+          <span class="text-[var(--lab-accent)]">$</span>
+          <span data-code-command-text data-code-full={command}> {command}</span><span
+            class="lab-code__caret"
+            aria-hidden="true"></span>
+        </p>
+      </div>
+      <p class="border-t border-[var(--lab-border)] px-3 py-2.5 text-[12px] leading-relaxed text-[var(--lab-muted)]">
+        Output dan penjelasan langkahnya ada di <a class="lab-link" href={`${docsRoute}/mulai/program-pertama`}
+          >program pertama</a
+        >.
+      </p>
+    </div>
+  </div>
+</section>
