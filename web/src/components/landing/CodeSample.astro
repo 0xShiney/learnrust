@@ -1,4 +1,7 @@
 ---
+import { Code } from 'astro:components';
+import { labDark, labLight } from '@/lib/shiki-themes';
+
 interface Props {
   filename: string;
   code: string;
@@ -8,30 +11,71 @@ interface Props {
 }
 
 const { filename, code, output, run, href } = Astro.props;
+const outputLines = output.split('\n');
 ---
 
-<div class="min-w-0 overflow-hidden rounded-xl border border-[var(--lab-border)] bg-[var(--lab-card)]">
-  <div
-    class="flex items-center justify-between gap-3 border-b border-[var(--lab-border)] px-3 py-2"
-  >
-    <span class="truncate font-mono text-[11.5px] text-[var(--lab-muted)]">{filename}</span>
-    <a
-      href={href}
-      class="shrink-0 font-mono text-[11.5px] text-[var(--lab-muted)] underline decoration-[var(--lab-border)] underline-offset-4 hover:text-[var(--lab-ink)]"
-    >
-      buka lesson
-    </a>
+{/* The complete window is in the HTML: source, command and real output. The
+    script only replays the typing, so without JS everything is still readable. */}
+<div class="lab-code" data-code-play data-typing>
+  <div class="flex items-center justify-between gap-3 border-b border-[var(--lab-border)] px-3 py-2">
+    <span class="truncate font-mono text-[12px] text-[var(--lab-muted)]">{filename}</span>
+    <div class="flex shrink-0 items-center gap-3">
+      <button
+        type="button"
+        class="lab-copy relative inline-flex size-7 items-center justify-center rounded text-[var(--lab-muted)] hover:bg-[var(--lab-surface)] hover:text-[var(--lab-ink)]"
+        data-copy={code}
+        data-copy-label="Kode tersalin"
+        aria-label="Salin kode lesson"
+      >
+        <span class="lab-copy__icon" data-icon="copy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="9" y="9" width="11" height="11" rx="1.5"></rect>
+            <path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"></path>
+          </svg>
+        </span>
+        <span class="lab-copy__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m5 13 4 4L19 7"></path>
+          </svg>
+        </span>
+        <span class="sr-only" data-copy-live aria-live="polite"></span>
+      </button>
+      <a href={href} class="lab-link font-mono text-[12px] text-[var(--lab-muted)] hover:text-[var(--lab-ink)]">
+        buka lesson<span class="lab-link__arrow" data-arrow="exit" aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 
-  <pre
-    class="max-h-[336px] overflow-auto px-4 py-3 font-mono text-[12.5px] leading-[1.65]"><code
-      >{code}</code></pre
-  >
+  <Code
+    code={code}
+    lang="rust"
+    themes={{ light: labLight, dark: labDark }}
+    defaultColor={false}
+    class="lab-code__pre"
+  />
 
   <div class="border-t border-[var(--lab-border)] px-4 py-3">
-    <p class="font-mono text-[11px] text-[var(--lab-muted)]">
-      <span class="text-[var(--lab-accent)]">$</span> {run}
-    </p>
-    <pre class="mt-1.5 overflow-x-auto font-mono text-[12.5px] leading-[1.65]"><code>{output}</code></pre>
+    <div class="flex items-center justify-between gap-3">
+      <p class="min-w-0 truncate font-mono text-[12px] text-[var(--lab-muted)]">
+        <span class="text-[var(--lab-accent)]">$</span>
+        <span data-code-command-text data-code-full={run}> {run}</span><span
+          class="lab-code__caret"
+          aria-hidden="true"></span>
+      </p>
+      <button
+        type="button"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded border border-[var(--lab-border)] px-2 py-1 font-mono text-[12px] text-[var(--lab-muted)] transition-colors hover:border-[var(--lab-ink)] hover:text-[var(--lab-ink)]"
+        data-code-replay
+        aria-label="Putar ulang animasi menjalankan contoh"
+      >
+        Jalankan <span aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-[1.65]" data-code-output><code
+      >{
+        outputLines.map((line) => (
+          <span class="block" data-code-line>{line === '' ? '\u00a0' : line}</span>
+        ))
+      }</code></pre>
   </div>
 </div>
