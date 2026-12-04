@@ -1,0 +1,13 @@
+{
+  "title": "Fase 06",
+  "pages": [
+    "index",
+    "generics1",
+    "traits1",
+    "traits2",
+    "derive1",
+    "trait_objects1",
+    "associated_types1",
+    "api_design1"
+  ]
+}

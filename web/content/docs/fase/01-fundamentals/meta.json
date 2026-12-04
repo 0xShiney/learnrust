@@ -1,0 +1,16 @@
+{
+  "title": "Fase 01",
+  "pages": [
+    "index",
+    "hello1",
+    "variables1",
+    "variables2",
+    "types1",
+    "types2",
+    "strings1",
+    "functions1",
+    "control_flow1",
+    "loops1",
+    "io1"
+  ]
+}

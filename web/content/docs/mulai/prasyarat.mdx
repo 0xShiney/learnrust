@@ -1,0 +1,47 @@
+---
+title: Prasyarat
+description: Yang perlu terpasang sebelum mengerjakan fase 00 dan 01.
+---
+
+- Rust **stable** (edition 2024, minimum 1.85). Repo menyertakan
+  `rust-toolchain.toml`, jadi `rustup` akan memilih toolchain yang benar saat
+  kamu berada di direktori repo.
+- Git, terminal, dan editor dengan `rust-analyzer`.
+- Opsional: Docker, hanya untuk lesson database di fase 13.
+
+## Versi yang dipakai
+
+```bash
+rustc --version    # 1.85 atau lebih baru
+cargo --version
+rustup show        # toolchain aktif dan target terpasang
+```
+
+Kalau `rustc` melaporkan versi di bawah 1.85, jalankan `rustup update stable`.
+Edition 2024 tidak bisa dikompilasi oleh compiler yang lebih lama.
+
+## Komponen tambahan
+
+```bash
+rustup component add rustfmt clippy
+```
+
+`rustfmt` dipakai `cargo fmt`, `clippy` dipakai `cargo clippy`. Keduanya
+diperlukan karena repo ini memvalidasi kode dengan keduanya.
+
+## Editor
+
+Editor apa pun boleh, tetapi pengalaman terbaik didapat dari VS Code dengan
+ekstensi `rust-analyzer`. Pasang ekstensinya, buka **folder** repository (bukan
+satu berkas), lalu tunggu proses "fetching" selesai pada pemakaian pertama.
+
+Alternatifnya JetBrains RustRover, IntelliJ dengan plugin Rust, atau Neovim
+dengan `rust-analyzer` dari `rustup component add rust-analyzer`.
+
+Langkah lengkap editor dan debugging ada di [Instalasi](/docs/mulai/instalasi).
+
+## Yang tidak dibutuhkan
+
+- Tidak perlu Rust nightly. Seluruh materi memakai stable.
+- Tidak perlu database kecuali kamu mengerjakan fase 13.
+- Tidak perlu akun apa pun. Progres belajar disimpan di browser kamu sendiri.

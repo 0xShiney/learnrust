@@ -1,0 +1,28 @@
+---
+title: 'Fase 04: Struct, Enum, dan Pattern Matching'
+description: 'Fase ini mengubah kamu dari "menulis kode" menjadi "memodelkan data". Struct dan enum adalah cara Rust menyatakan domain masalah; match adalah cara membacanya.'
+---
+
+Fase ini mengubah kamu dari "menulis kode" menjadi "memodelkan data". Struct dan enum adalah cara Rust menyatakan domain masalah; `match` adalah cara membacanya.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 04.01 | [Struct](/docs/fase/04-structs-enums-and-pattern-matching/structs1) | named struct, tuple struct, unit struct, `#[derive]`, update syntax |
+| 04.02 | [`impl`: method dan associated function](/docs/fase/04-structs-enums-and-pattern-matching/structs2) | `impl`, `&self`, `&mut self`, `self`, associated function |
+| 04.03 | [Enum](/docs/fase/04-structs-enums-and-pattern-matching/enums1) | enum dengan data, varian struct-like, `match`, method pada enum |
+| 04.04 | [`Option<T>`](/docs/fase/04-structs-enums-and-pattern-matching/option1) | `Option`, `map`, `and_then`, `unwrap_or`, `?` pada Option |
+| 04.05 | [Pattern matching lanjutan](/docs/fase/04-structs-enums-and-pattern-matching/pattern1) | destructuring, `if let`, `let else`, `@` binding, nested pattern, guard |
+| 04.06 | [Memodelkan aplikasi dengan struct + enum](/docs/fase/04-structs-enums-and-pattern-matching/modeling1) | "make illegal states unrepresentable", state machine, validasi |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `structs1` — bisa membuat struct dengan `..default` dan tuple struct
+- `structs2` — bisa membedakan method `&self` dan `self`
+- `enums1` — bisa membuat enum yang membawa data berbeda per varian
+- `option1` — bisa merangkai `map` + `and_then` tanpa `unwrap`
+- `pattern1` — bisa memakai `let else` untuk early return
+- `modeling1` — bisa merancang enum untuk state machine sederhana
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

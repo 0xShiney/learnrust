@@ -1,0 +1,98 @@
+---
+title: Rust Learning Lab
+description: Laboratorium belajar Rust dari nol sampai lanjutan, dalam bahasa Indonesia, dengan contoh yang dijalankan sebelum dipublikasikan.
+---
+
+Dokumentasi ini adalah pintu masuk ke **Rust Learning Lab**: satu package Cargo
+berisi 16 fase materi, 100 lesson yang bisa dijalankan, 7 latihan bertingkat, dan
+10 proyek. Penjelasan ditulis dalam bahasa Indonesia; kata kunci, nama tipe, dan
+identifier tetap dalam bahasa Inggris supaya kamu terbiasa membaca dokumentasi
+resmi.
+
+Materi di halaman ini bukan ringkasan. Setiap lesson disalin dari berkas `.rs`
+yang benar-benar dikompilasi dan dijalankan repo ini, lengkap dengan blok output
+yang ditulis di header lesson tersebut.
+
+## Mulai dari mana
+
+<Cards>
+  <Card title="Baru pertama kali" href="/docs/jalur/pemula">
+    Pasang rustup, jalankan satu contoh, lalu pelajari ownership di fase 02.
+  </Card>
+  <Card title="Instalasi" href="/docs/mulai/instalasi">
+    rustup, komponen clippy dan rustfmt, editor, dan debugging dasar.
+  </Card>
+  <Card title="Cara menjalankan lesson" href="/docs/mulai/cara-menjalankan-lesson">
+    Satu lesson adalah satu example Cargo, bukan `main.rs` tunggal.
+  </Card>
+</Cards>
+
+## Isi repository
+
+```text
+00-setup/                     instalasi, perintah cargo, anatomi proyek
+01-fundamentals/              variabel, tipe, string, fungsi, kontrol alur, IO
+02-ownership-and-borrowing/   ownership, borrow, slice, lifetime, compile-fail
+03-data-types-and-collections/ Vec, HashMap, HashSet, iterator, sorting
+04-structs-enums-and-pattern-matching/ struct, enum, Option, pattern, modeling
+05-error-handling/            Result, ?, error enum, anyhow/thiserror, panic
+06-traits-generics-and-lifetimes/ generic, trait, trait object, assoc. type
+07-modules-and-crates/        modul, path, visibilitas, library crate
+08-testing-and-debugging/     unit, integration, doc test, async test, dbg
+09-memory-and-smart-pointers/ Box, Rc, RefCell, Rc<RefCell>, Weak, Deref/Drop
+10-concurrency/               thread, channel, shared state, atomic, parallel
+11-async-and-tokio/           future, await, spawn, join/select, timer, channel
+12-networking/                TCP, UDP, HTTP client/server, retry
+13-databases/                 PostgreSQL, pool, repository pattern (sqlx)
+14-web-development/           Axum: routing, CRUD, middleware, API test
+15-advanced-rust/             macro, build script, Pin, unsafe, FFI, performa
+
+exercises/                    latihan bertingkat + solusi
+projects/                     10 proyek: CLI, file, concurrency, async, TCP, REST, SQL
+resources/                    cheatsheet, compiler errors, glossary
+src/                          library crate latihan + binary navigator (lab)
+```
+
+Struktur ini juga terlihat di [Fase belajar](/docs/fase), di mana setiap fase
+punya halaman index dan satu halaman per lesson.
+
+## Cara membaca dokumentasi ini
+
+Setiap lesson mengikuti urutan yang sama:
+
+1. **Konsep**: kenapa aturan itu ada, bukan hanya sintaksnya.
+2. **Kode lengkap**: isi berkas contoh, dengan nama berkasnya.
+3. **Output yang diharapkan**: keluaran nyata, bukan karangan.
+4. **Eksperimen**: perubahan kecil yang membuat compiler bereaksi.
+5. **Latihan**: tugas yang memakai konsep lesson tersebut.
+6. **Kesalahan umum**: error yang paling sering muncul dan artinya.
+
+Kamu bisa menandai lesson selesai di bagian bawah tiap halaman. Progresnya
+disimpan di browser ini (localStorage), tanpa akun dan tanpa server.
+
+## Konvensi repo
+
+- Satu package, banyak target. `[[example]]` dan `[[bin]]` didaftarkan eksplisit
+  di `Cargo.toml` karena lesson berada di direktori fase, bukan di `examples/`.
+- Tidak ada `unsafe` kecuali di `15-advanced-rust/examples/unsafe1.rs` dan
+  `ffi_layout1.rs`.
+- Tidak ada `unwrap()` atau `expect()` pada input yang bisa salah. `expect()`
+  hanya untuk invariant yang benar-benar tidak mungkin gagal.
+- Contoh yang sengaja tidak bisa dikompilasi ada di
+  `02-ownership-and-borrowing/compile-fail/` dan tidak didaftarkan sebagai target.
+- Semua kode diformat dengan `cargo fmt` dan lolos `clippy -D warnings`.
+
+Detailnya ada di [Konvensi repo](/docs/tentang/konvensi-repo).
+
+## Prasyarat
+
+Rust **stable** dengan edition 2024 (minimal 1.85), Git, terminal, dan editor
+dengan `rust-analyzer`. Repo menyertakan `rust-toolchain.toml`, jadi `rustup`
+memilih toolchain yang benar saat kamu berada di direktori repo.
+
+```bash
+rustc --version   # 1.85 atau lebih baru
+cargo --version
+```
+
+Kalau belum terpasang, mulai dari [Instalasi](/docs/mulai/instalasi).

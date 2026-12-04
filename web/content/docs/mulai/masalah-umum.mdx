@@ -1,0 +1,43 @@
+---
+title: Masalah yang sering muncul
+description: Gejala, penyebab, dan solusi untuk kegagalan yang paling sering terjadi saat menjalankan materi ini.
+---
+
+Sebagian besar masalah di bawah ini punya satu penyebab: environment, bukan kode.
+Baca pesan error pertama sebelum mengubah apa pun.
+
+## Menjalankan materi
+
+| Gejala | Penyebab dan solusi |
+| --- | --- |
+| `cargo: command not found` | `~/.cargo/bin` belum ada di `PATH`. Jalankan `source "$HOME/.cargo/env"` atau buka terminal baru. |
+| `linker 'cc' not found` (Linux) | Build tools belum terpasang: `sudo apt install build-essential`. |
+| `linking with 'link.exe' failed` (Windows) | MSVC build tools belum ada. Jalankan ulang `rustup-init.exe` dan pilih opsi MSVC. |
+| `error: edition 2024 is unstable` | Compiler terlalu lama. `rustup update stable`. |
+| `error[E0658]: unstable feature` | Kode butuh nightly, atau toolchain salah. Repo ini stable-only. |
+| `Blocking waiting for file lock` | Ada proses cargo lain. Tutup prosesnya, jangan hapus lock manual. |
+| `port already in use` | Contoh server memakai port 3000–3003, 4000, dan 8080–8090. Hentikan proses lama atau ganti port. |
+| `DATABASE_URL belum diset` | Jalankan `docker compose -f 13-databases/docker-compose.yml up -d`, lalu `export DATABASE_URL=postgres://lab:lab@localhost:5432/lab`. |
+| `json-api-client` gagal | Proyek 4 membutuhkan internet. |
+| Build terasa lambat | Ada ratusan target contoh. Saat iterasi, pakai `cargo check --example <nama>`. |
+
+## Editor
+
+| Gejala | Penyebab dan solusi |
+| --- | --- |
+| Autocomplete tidak muncul | Folder yang dibuka bukan root repository, atau `rust-analyzer` masih fetching. |
+| Tipe tidak terlihat | Aktifkan `rust-analyzer.inlayHints` di pengaturan editor. |
+| Perubahan `Cargo.toml` tidak terbaca | Simpan berkas, lalu jalankan `cargo check` sekali dari terminal. |
+
+## Saat compiler "marah"
+
+1. Baca pesan pertama saja. Error berikutnya sering efek domino.
+2. Kecilkan masalah: komentari bagian yang tidak relevan sampai error hilang.
+3. `rustc --explain E0382` menampilkan penjelasan resmi beserta contoh.
+4. `RUST_BACKTRACE=1` untuk panic saat runtime; `dbg!(x)` untuk melihat nilai
+   beserta file dan barisnya.
+5. Perhatikan kata "expected ... found ..." pada `E0308`. Di situ letak tipe yang
+   sebenarnya.
+
+Kumpulan kode error yang paling sering muncul ada di
+[Membaca pesan compiler](/docs/referensi/compiler-errors).

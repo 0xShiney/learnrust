@@ -1,0 +1,71 @@
+---
+title: Kontribusi
+description: Cara menambah lesson, memperbaiki penjelasan, atau mengubah situs dokumentasi.
+---
+
+Kontribusi paling berguna di repo ini adalah koreksi kecil: penjelasan yang
+menyesatkan, output yang tidak cocok lagi, atau error yang berubah kode.
+
+## Menambah atau mengubah lesson
+
+Satu lesson adalah satu berkas `.rs` di dalam `examples/` pada folder fase, dan
+header `//!` di atas kode adalah halaman dokumentasinya.
+
+1. Buat berkas, misalnya `05-error-handling/examples/result2.rs`.
+2. Tulis header dengan format yang sama seperti lesson lain: judul
+   `# Lesson 05.06 — ...`, lalu `Difficulty`, `Fase`, `Konsep`, `Prasyarat`,
+   `Jalankan`, dan `Hasil belajar`, kemudian bagian `## Penjelasan`,
+   `## Output yang diharapkan`, `## Eksperimen`, `## Latihan`, dan
+   `## Kesalahan umum`.
+3. Daftarkan target di `Cargo.toml`:
+
+   ```toml
+   [[example]]
+   name = "result2"
+   path = "05-error-handling/examples/result2.rs"
+   ```
+
+4. Jalankan contohnya dan salin output nyata ke blok `## Output yang diharapkan`.
+   Blok itu yang muncul di dokumentasi, jadi harus cocok dengan keluaran asli.
+5. Jalankan seluruh validasi:
+
+   ```bash
+   cargo fmt --check
+   cargo check --all-targets
+   cargo clippy --all-targets --all-features -- -D warnings
+   cargo test --all-targets
+   ```
+
+## Mengubah dokumentasi
+
+Dokumentasi tidak ditulis dua kali. Halaman lesson dihasilkan dari header `//!`
+berkas `.rs`, jadi mengubah penjelasan berarti mengubah berkas lesson itu.
+
+```bash
+cd web
+bun install
+bun run docs:build     # hasilkan ulang halaman dari sumber Rust
+bun run dev            # http://localhost:4321
+```
+
+Halaman panduan yang ditulis tangan berada di `web/content/docs`: `index.mdx`,
+folder `mulai/`, `jalur/`, dan `tentang/`. Yang dihasilkan skrip berada di
+`fase/`, `latihan/`, `proyek/`, dan `referensi/`, sehingga perubahan langsung di
+folder itu akan tertimpa saat `docs:build` dijalankan.
+
+## Gaya penulisan
+
+- Penjelasan dan komentar dalam bahasa Indonesia; identifier dan kata kunci tetap
+  bahasa Inggris.
+- Sebut alasan, bukan hanya aturan. "Compiler menolak karena X" lebih berguna
+  daripada "jangan lakukan ini".
+- Setiap contoh yang ditampilkan harus bisa dijalankan. Jangan menampilkan
+  pseudocode tanpa label.
+- Hindari `unwrap()` pada input, dan sebutkan konsekuensinya kalau terpaksa
+  memakainya di contoh.
+
+## Melaporkan masalah
+
+Sertakan versi toolchain (`rustc --version`), sistem operasi, nama example yang
+dijalankan, dan keluaran lengkap yang kamu lihat. Ketiganya mempersingkat
+sebagian besar diskusi.

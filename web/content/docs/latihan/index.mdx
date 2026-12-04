@@ -1,0 +1,31 @@
+---
+title: 'Latihan'
+description: 'Tujuh latihan bertingkat dengan solusi terpisah.'
+---
+
+Kerjakan sendiri dulu, baru buka solusinya. Setiap berkas latihan sudah bisa dikompilasi dan menandai bagian yang perlu kamu isi dengan `TODO`.
+
+```bash
+# jalankan versi latihan
+cargo run --example ex_basics
+
+# bandingkan dengan solusi setelah selesai
+cargo run --example sol_ex_basics
+```
+
+| Tingkat | Latihan | Berkas |
+| --- | --- | --- |
+| beginner | [Beginner 1 — Variabel, fungsi, kontrol alur](/docs/latihan/basics) | `exercises/beginner/ex_basics.rs` |
+| beginner | [Beginner 2 — Koleksi dan iterator](/docs/latihan/collections) | `exercises/beginner/ex_collections.rs` |
+| intermediate | [Intermediate 1 — Ownership, borrow, slice](/docs/latihan/ownership) | `exercises/intermediate/ex_ownership.rs` |
+| intermediate | [Intermediate 2 — Struct, enum, pattern matching](/docs/latihan/data) | `exercises/intermediate/ex_data.rs` |
+| intermediate | [Intermediate 3 — Error handling](/docs/latihan/errors) | `exercises/intermediate/ex_errors.rs` |
+| intermediate | [Intermediate 4 — TCP client dengan timeout dan retry](/docs/latihan/net) | `exercises/intermediate/ex_net.rs` |
+| advanced | [Advanced — Lifetime, error context, pipeline iterator](/docs/latihan/advanced) | `exercises/advanced/ex_advanced.rs` |
+
+## Aturan main
+
+1. Tulis solusi tanpa `unwrap()` pada input yang bisa salah.
+2. Tambahkan test kecil di dalam berkas solusimu dengan `#[cfg(test)]`.
+3. Jalankan `cargo fmt` dan `cargo clippy --all-targets` setelah selesai.
+4. Kalau solusimu berbeda tetapi sama-sama benar, catat trade-off-nya.

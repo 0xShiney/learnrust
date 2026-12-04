@@ -1,0 +1,224 @@
+---
+title: 'File Search'
+description: 'Menengah'
+---
+
+**Tingkat:** Menengah · **Fase terkait:** 03, 05, 07, 08, 12 **Bin:** `file-search` · **File:** [`src/main.rs`](https://github.com/0xShiney/learnrust/blob/main/projects/02-file-search/src/main.rs)
+
+## Masalah
+
+Mencari potongan teks di seluruh berkas sebuah proyek, tanpa `grep`, dan tanpa crash saat menemukan berkas biner atau direktori tanpa izin.
+
+## Kebutuhan
+
+1. Rekursif, melewati direktori berat (`target`, `.git`, `node_modules`) dan
+   berkas/direktori tersembunyi.
+2. Cetak `path:baris:isi` dan batasi hasil (`--maks`, default 100).
+3. Opsi `-i/--abaikan-besar-kecil`.
+4. Berkas yang gagal dibaca (biner/izin) dilewati tanpa panic, jumlahnya
+   dilaporkan.
+5. Exit code 0 bila ada hasil, 1 bila tidak ada atau argumen salah.
+6. Unit test untuk fungsi pencocokan dan satu test integrasi kecil di direktori
+   sementara.
+
+## Contoh keluaran
+
+```text
+$ cargo run -q --bin file-search -- "fn main" 02-ownership-and-borrowing --maks 2
+02-ownership-and-borrowing/examples/borrowing1.rs:88:fn main() {
+02-ownership-and-borrowing/examples/borrowing2.rs:74:fn main() {
+2 hasil di 02-ownership-and-borrowing (7 berkas dipindai, 0 dilewati karena bukan teks)
+```
+
+## Langkah pengerjaan
+
+1. Baca argumen dengan `clap`; validasi direktori.
+2. Implementasikan `cocok()` dan test-nya dulu (tanpa filesystem).
+3. Tambahkan `telusuri()` rekursif dengan `read_dir` + `Vec<PathBuf>` yang
+   di-sort agar output deterministik.
+4. Tambahkan statistik dan exit code.
+5. Uji pada direktori sementara di dalam `#[cfg(test)]`.
+
+## Ekstensi
+
+- Dukung glob (`*.rs`) memakai crate `glob` atau `ignore`.
+- Tambahkan mode regex dengan crate `regex`, dan jelaskan biaya kompilasi regex.
+- Tambahkan `--json` yang mencetak hasil sebagai array JSON.
+- Bandingkan kecepatan versi single-thread dengan versi `std::thread` +
+  channel; ukur sebelum menyimpulkan.
+
+## Kode
+
+```rust title="projects/02-file-search/src/main.rs"
+use clap::Parser;
+use std::path::{Path, PathBuf};
+
+#[derive(Parser, Debug)]
+#[command(
+    name = "file-search",
+    about = "Cari teks di dalam berkas secara rekursif"
+)]
+struct Args {
+    /// Teks yang dicari (substring biasa, bukan regex)
+    pola: String,
+    /// Direktori awal pencarian
+    #[arg(default_value = ".")]
+    direktori: PathBuf,
+    /// Abaikan perbedaan huruf besar/kecil
+    #[arg(short = 'i', long)]
+    abaikan_besar_kecil: bool,
+    /// Berhenti setelah sekian hasil
+    #[arg(long, default_value_t = 100)]
+    maks: usize,
+}
+
+/// Direktori yang dilewati: isinya besar dan tidak informatif untuk pencarian kode.
+const LEWATI: [&str; 4] = ["target", ".git", "node_modules", ".cargo"];
+
+#[derive(Debug, Default)]
+struct Statistik {
+    berkas_dipindai: usize,
+    berkas_terbaca_gagal: usize,
+    baris_cocok: usize,
+}
+
+fn cocok(baris: &str, pola: &str, abaikan_besar_kecil: bool) -> bool {
+    if abaikan_besar_kecil {
+        baris.to_lowercase().contains(&pola.to_lowercase())
+    } else {
+        baris.contains(pola)
+    }
+}
+
+fn cetak_cocok(path: &Path, nomor: usize, baris: &str) {
+    // Baris panjang dipotong agar output tetap terbaca.
+    let isi: String = baris.trim_end().chars().take(160).collect();
+    println!("{}:{nomor}:{isi}", path.display());
+}
+
+fn telusuri(
+    dir: &Path,
+    pola: &str,
+    abaikan_besar_kecil: bool,
+    maks: usize,
+    stat: &mut Statistik,
+) -> std::io::Result<bool> {
+    // `true` berarti batas hasil sudah tercapai dan penelusuran harus berhenti.
+    let mut entri: Vec<PathBuf> = std::fs::read_dir(dir)?
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .collect();
+    entri.sort();
+
+    for path in entri {
+        if stat.baris_cocok >= maks {
+            return Ok(true);
+        }
+
+        let nama = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default();
+        if LEWATI.contains(&nama) || nama.starts_with('.') {
+            continue;
+        }
+
+        if path.is_dir() {
+            if telusuri(&path, pola, abaikan_besar_kecil, maks, stat)? {
+                return Ok(true);
+            }
+            continue;
+        }
+
+        // Hanya berkas teks yang masuk akal; baca gagal dilewati dengan sopan.
+        let Ok(isi) = std::fs::read_to_string(&path) else {
+            stat.berkas_terbaca_gagal += 1;
+            continue;
+        };
+        stat.berkas_dipindai += 1;
+
+        for (i, baris) in isi.lines().enumerate() {
+            if cocok(baris, pola, abaikan_besar_kecil) {
+                cetak_cocok(&path, i + 1, baris);
+                stat.baris_cocok += 1;
+                if stat.baris_cocok >= maks {
+                    return Ok(true);
+                }
+            }
+        }
+    }
+
+    Ok(false)
+}
+
+fn main() -> std::process::ExitCode {
+    let args = Args::parse();
+
+    if !args.direktori.is_dir() {
+        eprintln!("error: {} bukan direktori", args.direktori.display());
+        return std::process::ExitCode::FAILURE;
+    }
+
+    let mut stat = Statistik::default();
+    match telusuri(
+        &args.direktori,
+        &args.pola,
+        args.abaikan_besar_kecil,
+        args.maks,
+        &mut stat,
+    ) {
+        Ok(_) => {
+            eprintln!(
+                "{} hasil di {} berkas ({} berkas dipindai, {} dilewati karena bukan teks)",
+                stat.baris_cocok,
+                args.direktori.display(),
+                stat.berkas_dipindai,
+                stat.berkas_terbaca_gagal
+            );
+            if stat.baris_cocok == 0 {
+                std::process::ExitCode::FAILURE
+            } else {
+                std::process::ExitCode::SUCCESS
+            }
+        }
+        Err(e) => {
+            eprintln!("error: gagal membaca {}: {e}", args.direktori.display());
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cocok_sensitif_huruf() {
+        assert!(cocok("fn main() {", "fn main", false));
+        assert!(!cocok("FN MAIN() {", "fn main", false));
+    }
+
+    #[test]
+    fn cocok_case_insensitive() {
+        assert!(cocok("FN MAIN() {", "fn main", true));
+    }
+
+    #[test]
+    fn menelusuri_direktori_sementara() {
+        let root = std::env::temp_dir().join(format!("file-search-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("sub")).expect("buat dir");
+        std::fs::write(root.join("a.txt"), "halo dunia\nbaris dua\n").expect("tulis");
+        std::fs::write(root.join("sub/b.txt"), "tidak ada\n").expect("tulis");
+
+        let mut stat = Statistik::default();
+        let berhenti = telusuri(&root, "dunia", false, 10, &mut stat).expect("telusuri");
+
+        assert!(!berhenti);
+        assert_eq!(stat.baris_cocok, 1);
+        assert_eq!(stat.berkas_dipindai, 2);
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+}
+```

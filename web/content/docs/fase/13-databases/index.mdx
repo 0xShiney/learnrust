@@ -1,0 +1,24 @@
+---
+title: 'Fase 13: Database'
+description: 'Hampir semua aplikasi butuh menyimpan data. Fase ini memakai PostgreSQL + sqlx, keduanya gratis dan bisa dijalankan lokal.'
+---
+
+Hampir semua aplikasi butuh menyimpan data. Fase ini memakai PostgreSQL + `sqlx`, keduanya gratis dan bisa dijalankan lokal.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 13.01 | [Query PostgreSQL dengan `sqlx`](/docs/fase/13-databases/postgres1) | `PgConnection`, `query`, parameter `$1`, `fetch_*`, tipe hasil |
+| 13.02 | [Connection pool dan transaksi](/docs/fase/13-databases/pool1) | `PgPool`, `begin`/`commit`/`rollback`, atomisitas, `RETURNING` |
+| 13.03 | [Repository pattern, error mapping, migrasi](/docs/fase/13-databases/repository1) | memisahkan SQL dari logika, error domain, migrasi, test yang bisa dilewati |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `docker compose up -d` berjalan dan `psql` bisa connect
+- `sql/schema.sql` termuat tanpa error
+- `postgres1` — bisa query dengan parameter `$1`
+- `pool1` — bisa memakai pool dan transaksi (commit & rollback)
+- `repository1` — bisa menjelaskan kenapa repository memisahkan SQL dari handler
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

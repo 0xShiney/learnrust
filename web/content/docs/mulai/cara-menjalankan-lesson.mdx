@@ -1,0 +1,66 @@
+---
+title: Cara menjalankan lesson
+description: Lesson bukan main.rs tunggal. Setiap lesson adalah target Cargo sendiri.
+---
+
+Lesson **bukan** `main.rs` tunggal. Setiap lesson adalah contoh (example)
+tersendiri, didaftarkan di `Cargo.toml`, dan dijalankan dengan namanya:
+
+```bash
+cargo run --example hello1
+cargo run --example variables1
+cargo run --example tokio5
+cargo run --example axum1          # server, berhenti sendiri setelah ~20 detik
+cargo test --example axum4         # test API tanpa membuka port
+```
+
+Nama example mengikuti nama berkas. `11-async-and-tokio/examples/tokio5.rs`
+menjadi `tokio5`.
+
+## Melihat daftar contoh
+
+```bash
+cargo run --bin lab                # navigator: daftar fase dan contoh
+cargo run --bin lab -- 11          # detail fase 11
+```
+
+Navigator ini membaca metadata lesson yang sama dengan yang kamu lihat di
+dokumentasi, jadi daftarnya selalu cocok dengan isi repo.
+
+## Menjalankan proyek
+
+```bash
+cargo run --bin word-counter -- README.md
+cargo run --bin cli-calculator -- "2 + 3 * (4 - 1)"
+cargo run --bin rest-api -- --port 8080 --detik 5
+cargo run --bin postgres-crud -- list     # butuh DATABASE_URL
+```
+
+## Menjalankan latihan
+
+```bash
+cargo run --example ex_basics        # versi latihan, masih ada TODO
+cargo run --example sol_ex_basics    # solusi resmi, untuk dibandingkan
+```
+
+## Iterasi cepat
+
+Kalau hanya ingin memeriksa tipe tanpa menjalankan, pakai `cargo check`:
+
+```bash
+cargo check --example borrowing1
+cargo check --all-targets
+```
+
+Build pertama bisa terasa lambat karena ada ratusan target contoh. Setelah itu
+Cargo hanya mengompilasi ulang yang berubah.
+
+## Kenapa lesson tidak ada di `examples/`
+
+Struktur Cargo biasanya menaruh contoh di `examples/` pada root package. Repo
+ini menyimpannya di dalam direktori fase supaya materi, README fase, dan contoh
+berada di satu tempat. Konsekuensinya, setiap contoh harus didaftarkan manual
+sebagai `[[example]]` dengan `path` eksplisit, dan auto-discovery dimatikan.
+
+Halaman [Anatomi proyek](/docs/mulai/anatomi-proyek) menjelaskan aturan target
+Cargo lebih jauh.

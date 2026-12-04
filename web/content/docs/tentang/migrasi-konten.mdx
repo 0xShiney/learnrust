@@ -1,0 +1,72 @@
+---
+title: Peta migrasi konten
+description: Setiap bagian README dan materi lama, beserta halaman dokumentasi tujuannya.
+---
+
+Dokumentasi ini dibangun dari materi yang sudah ada di repository. Tabel di bawah
+mencatat ke mana setiap bagian berpindah, sehingga tidak ada isi yang hilang
+tanpa jejak.
+
+## README utama
+
+| Bagian asli | Tujuan | Status |
+| --- | --- | --- |
+| Judul dan paragraf pembuka | [Rust Learning Lab](/docs) | Dimigrasikan, diperluas dengan cara membaca tiap lesson |
+| Apa yang ada di sini (pohon direktori) | [Rust Learning Lab](/docs) | Dimigrasikan apa adanya |
+| Prasyarat | [Prasyarat](/docs/mulai/prasyarat) | Dimigrasikan |
+| Instalasi | [Instalasi](/docs/mulai/instalasi) | Dimigrasikan dari `00-setup/installation.md` |
+| Cara menjalankan lesson | [Cara menjalankan lesson](/docs/mulai/cara-menjalankan-lesson) | Dimigrasikan, ditambah penjelasan target Cargo |
+| Urutan belajar yang disarankan | [Jalur belajar](/docs/jalur) | Dimigrasikan, dipecah menjadi empat jalur |
+| Checklist progres | [Jalur belajar](/docs/jalur) dan bagian "Yang bisa kamu lakukan" pada setiap fase | Dipecah per fase, dan bisa ditandai di tiap halaman |
+| Perintah validasi | [Konvensi repo](/docs/tentang/konvensi-repo) | Dimigrasikan |
+| Troubleshooting | [Masalah yang sering muncul](/docs/mulai/masalah-umum) | Dimigrasikan, ditambah tabel editor |
+| Konvensi repo | [Konvensi repo](/docs/tentang/konvensi-repo) | Dimigrasikan |
+| Lisensi | [Lisensi](/docs/tentang/lisensi) | Dimigrasikan, ditambah lisensi pihak ketiga |
+
+## `00-setup/`
+
+| Berkas asli | Tujuan | Status |
+| --- | --- | --- |
+| `README.md` | [Setup dan tooling](/docs/mulai) | Dimigrasikan, tautan berkas diganti tautan halaman |
+| `installation.md` | [Instalasi](/docs/mulai/instalasi) | Dimigrasikan utuh |
+| `commands.md` | [Perintah cargo sehari-hari](/docs/mulai/perintah-cargo) | Dimigrasikan utuh |
+| `cargo-anatomy.md` | [Anatomi proyek Cargo](/docs/mulai/anatomi-proyek) | Dimigrasikan utuh |
+
+## Materi per fase
+
+| Sumber | Tujuan | Status |
+| --- | --- | --- |
+| `NN-*/README.md` (15 fase) | `/docs/fase/<fase>` | Ringkasan, tabel lesson, dan checklist dipindahkan; tautan berkas diubah menjadi tautan lesson |
+| `NN-*/examples/*.rs` (100 lesson) | `/docs/fase/<fase>/<lesson>` | Header `//!` dipecah menjadi konsep, kode, output, eksperimen, latihan, dan kesalahan umum |
+| `02-ownership-and-borrowing/compile-fail/` | [Konvensi repo](/docs/tentang/konvensi-repo) | Dijelaskan sebagai contoh yang sengaja gagal dikompilasi |
+
+## Latihan, proyek, referensi
+
+| Sumber | Tujuan | Status |
+| --- | --- | --- |
+| `exercises/README.md` dan 7 berkas latihan | [/docs/latihan](/docs/latihan) plus satu halaman per latihan | Tugas dipisah dari solusi; solusi dilipat |
+| `projects/README.md` dan 10 README proyek | [/docs/proyek](/docs/proyek) plus satu halaman per proyek | Dimigrasikan, kode sumber ditambahkan di setiap halaman |
+| `resources/rust-cheatsheet.md` | [Cheatsheet Rust](/docs/referensi/cheatsheet) | Dimigrasikan utuh |
+| `resources/compiler-errors.md` | [Membaca pesan compiler](/docs/referensi/compiler-errors) | Dimigrasikan utuh |
+| `resources/glossary.md` | [Glosarium](/docs/referensi/glossary) | Dimigrasikan utuh |
+| `resources/README.md` | [Tautan belajar](/docs/referensi/tautan) | Dimigrasikan utuh |
+
+## Yang tidak dipindahkan
+
+- Perintah shell yang hanya berlaku untuk mesin pengembangan repo ini.
+- Tautan relatif antarberkas (`src/main.rs`, `../exercises/...`) diganti tautan
+  GitHub atau tautan halaman dokumentasi, karena berkasnya tidak berada di situs.
+- Judul fase "Fase 01 — Dasar-dasar Rust" dipendekkan menjadi "Fase 01:
+  Dasar-dasar Rust" agar konsisten dengan judul halaman lain.
+
+## Cara memverifikasi
+
+```bash
+cd web
+bun run docs:build     # hasilkan ulang halaman dari sumber Rust
+bun run links:check    # periksa tautan internal di hasil build
+```
+
+Skrip `docs:build` menulis ulang folder `fase/`, `latihan/`, `proyek/`, dan
+`referensi/` dari sumber aslinya, jadi halaman hasil generate selalu mengikuti
+berkas `.rs` yang sebenarnya.

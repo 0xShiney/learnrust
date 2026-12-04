@@ -1,0 +1,28 @@
+---
+title: 'Fase 10: Concurrency'
+description: 'Rust tidak membuat program paralel menjadi mudah secara otomatis, tapi ia membuatnya **aman**: data race menjadi error kompilasi, bukan bug produksi yang muncul sekali sebulan.'
+---
+
+Rust tidak membuat program paralel menjadi mudah secara otomatis, tapi ia membuatnya **aman**: data race menjadi error kompilasi, bukan bug produksi yang muncul sekali sebulan.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 10.01 | [Thread dasar](/docs/fase/10-concurrency/threads1) | `thread::spawn`, `JoinHandle`, `join`, closure `move` |
+| 10.02 | [Message passing dengan channel](/docs/fase/10-concurrency/channels1) | `mpsc::channel`, `Sender`/`Receiver`, `send`, `recv`, `try_recv` |
+| 10.03 | [Shared state: `Arc<Mutex>` dan `RwLock`](/docs/fase/10-concurrency/shared_state1) | `Mutex`, `RwLock`, guard, poison, lock granularity |
+| 10.04 | [Atomic types](/docs/fase/10-concurrency/atomics1) | `AtomicUsize`, `fetch_add`, `compare_exchange`, `Ordering` |
+| 10.05 | [Memproses banyak pekerjaan secara paralel](/docs/fase/10-concurrency/parallel1) | `chunks`, worker pool sederhana, hasil terurut, batas paralelisme |
+| 10.06 | [Deadlock dan cara menghindarinya](/docs/fase/10-concurrency/deadlock1) | circular wait, lock ordering, `try_lock`, timeout, granularitas |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `threads1` — bisa spawn + join dan mengambil nilai kembali
+- `channels1` — bisa memakai `mpsc` untuk mengirim pesan antar-thread
+- `shared_state1` — bisa membagi counter dengan `Arc<Mutex>` tanpa race
+- `atomics1` — paham kenapa `fetch_add` lebih murah dari `Mutex` untuk counter
+- `parallel1` — bisa memproses banyak tugas paralel dengan hasil terurut
+- `deadlock1` — bisa menjelaskan penyebab deadlock dan cara menghindarinya
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

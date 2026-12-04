@@ -1,0 +1,26 @@
+---
+title: 'Fase 12: Networking'
+description: 'Semua aplikasi jaringan akhirnya memakai beberapa primitif yang sama: socket TCP atau UDP, protokol di atasnya (HTTP), dan penanganan kegagalan (timeout, retry).'
+---
+
+Semua aplikasi jaringan akhirnya memakai beberapa primitif yang sama: socket TCP atau UDP, protokol di atasnya (HTTP), dan penanganan kegagalan (timeout, retry).
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 12.01 | [TCP: server dan client](/docs/fase/12-networking/tcp1) | `TcpListener`, `TcpStream`, framing baris, thread per koneksi |
+| 12.02 | [UDP: datagram tanpa koneksi](/docs/fase/12-networking/udp1) | `UdpSocket`, datagram, `send_to`/`recv_from`, batas paket |
+| 12.03 | [HTTP client: status, header, JSON](/docs/fase/12-networking/http_client1) | request/response HTTP, status code, header, serde, error handling |
+| 12.04 | [Timeout, retry, dan backoff](/docs/fase/12-networking/retry1) | error sementara vs permanen, exponential backoff, jitter, batas percobaan |
+| 12.05 | [Server HTTP minimal dengan axum](/docs/fase/12-networking/http_server1) | routing, handler async, request/response, graceful shutdown |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `tcp1` — bisa menjelaskan kenapa TCP butuh framing
+- `udp1` — bisa menjelaskan kapan UDP lebih tepat dari TCP
+- `http_client1` — bisa membaca status, header, dan body JSON
+- `retry1` — bisa membedakan error yang layak di-retry dan yang tidak
+- `http_server1` — bisa menjalankan server lokal dan mengujinya dengan `curl`
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

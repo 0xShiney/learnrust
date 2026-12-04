@@ -1,0 +1,30 @@
+---
+title: 'Fase 06: Trait, Generics, dan Lifetime'
+description: 'Tiga mekanisme abstraksi Rust: **generic** (kode untuk banyak tipe), **trait** (kontrak perilaku), dan **lifetime** (hubungan umur referensi).'
+---
+
+Tiga mekanisme abstraksi Rust: **generic** (kode untuk banyak tipe), **trait** (kontrak perilaku), dan **lifetime** (hubungan umur referensi).
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 06.01 | [Generic](/docs/fase/06-traits-generics-and-lifetimes/generics1) | generic parameter `T`, trait bound, monomorphization, `where` |
+| 06.02 | [Trait](/docs/fase/06-traits-generics-and-lifetimes/traits1) | mendefinisikan trait, `impl Trait for Type`, kohesi trait |
+| 06.03 | [Trait bound, `where`, dan `impl Trait`](/docs/fase/06-traits-generics-and-lifetimes/traits2) | multiple bounds, `where` clause, `impl Trait` di argumen & return |
+| 06.04 | [Trait standar penting dan `#[derive]`](/docs/fase/06-traits-generics-and-lifetimes/derive1) | `Debug`, `Display`, `Clone`, `Copy`, `PartialEq`, `Eq`, `Ord`, `Default`, `From` |
+| 06.05 | [Trait object dan dispatch](/docs/fase/06-traits-generics-and-lifetimes/trait_objects1) | `dyn Trait`, `Box<dyn Trait>`, static vs dynamic dispatch, object safety |
+| 06.06 | [Associated type](/docs/fase/06-traits-generics-and-lifetimes/associated_types1) | `type Item`, perbedaan associated type vs generic parameter, `Iterator` |
+| 06.07 | [Desain API dengan trait standar](/docs/fase/06-traits-generics-and-lifetimes/api_design1) | `&str` vs `AsRef<str>`, `Into`, `impl Trait`, builder pattern |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `generics1` — bisa menulis fungsi generic dengan trait bound
+- `traits1` — bisa membuat trait dan mengimplementasikannya untuk dua tipe
+- `traits2` — bisa memakai default method dan `where` clause
+- `derive1` — tahu beda `Display` (harus manual) dan `Debug` (bisa derive)
+- `trait_objects1` — bisa menjelaskan kapan `Vec<Box<dyn Trait>>` diperlukan
+- `associated_types1` — paham kenapa `Iterator` memakai associated type
+- `api_design1` — bisa memilih parameter `&str` vs `impl AsRef<str>`
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

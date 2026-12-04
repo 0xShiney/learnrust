@@ -1,0 +1,77 @@
+---
+title: Konvensi repo
+description: Aturan yang dipegang seluruh materi, dan perintah yang dipakai untuk memeriksanya.
+---
+
+Materi ini dijaga oleh konvensi yang sama di semua fase.
+
+## Satu package, banyak target
+
+Lesson berada di dalam direktori fase, bukan di `examples/` pada root package.
+Karena itu setiap contoh didaftarkan eksplisit di `Cargo.toml` dengan `path`:
+
+```toml
+[[example]]
+name = "variables1"
+path = "01-fundamentals/examples/variables1.rs"
+```
+
+Auto-discovery dimatikan (`autoexamples = false` dan setara untuk `bin`, `test`,
+`bench`), sehingga `Cargo.toml` adalah satu-satunya sumber kebenaran tentang
+target yang ada. Halaman [Anatomi proyek](/docs/mulai/anatomi-proyek)
+menjelaskan konsekuensinya.
+
+## `unsafe`
+
+Tidak ada `unsafe` kecuali di dua berkas yang memang membahasnya:
+
+- `15-advanced-rust/examples/unsafe1.rs`
+- `15-advanced-rust/examples/ffi_layout1.rs`
+
+Keduanya memakai komentar `// SAFETY:` yang menjelaskan kontrak yang harus
+dipenuhi pemanggil.
+
+## Error dan panic
+
+- Tidak ada `unwrap()` atau `expect()` pada input yang bisa salah.
+- `expect()` hanya untuk invariant yang benar-benar tidak mungkin gagal,
+  misalnya bind port pada demo server.
+- `panic!` dipakai untuk bug, bukan untuk error yang wajar terjadi.
+
+## Format dan lint
+
+Semua kode diformat dengan `cargo fmt` dan lolos `clippy -D warnings`. Kalau
+sebuah lint bertabrakan dengan tujuan lesson, `#[allow(...)]` dipakai bersama
+komentar yang menjelaskan alasannya. Contohnya `clippy::ptr_arg` di
+`borrowing1`, yang sengaja menerima `&String` supaya pembaca melihat
+perbedaannya dengan `&str`.
+
+## Contoh yang tidak bisa dikompilasi
+
+Empat berkas di `02-ownership-and-borrowing/compile-fail/` sengaja gagal
+dikompilasi, dan karena itu tidak didaftarkan sebagai target:
+
+- `use_after_move.rs`
+- `two_mutable_borrows.rs`
+- `dangling_reference.rs`
+- `missing_lifetime.rs`
+
+## Perintah validasi
+
+```bash
+cargo fmt --check
+cargo check --all-targets
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
+```
+
+## Dokumentasi ini dibuat dari kode
+
+Halaman lesson di dokumentasi ini tidak ditulis ulang dengan tangan. Skrip
+`web/scripts/build-docs.mjs` membaca header `//!` setiap berkas lesson, memecah
+bagiannya, dan menghasilkan halaman MDX berisi konsep, kode lengkap, blok output,
+eksperimen, latihan, serta kesalahan umum. Kalau kode berubah, dokumentasi ikut
+berubah saat `bun run docs:build` dijalankan.
+
+Itu sebabnya blok output di halaman lesson selalu bisa dicocokkan dengan header
+berkas `.rs`-nya.

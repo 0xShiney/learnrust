@@ -1,0 +1,117 @@
+---
+title: 'Intermediate 1 — Ownership, borrow, slice'
+description: 'Menengah · fase 02'
+---
+
+`Menengah` · prasyarat fase 02
+
+Jalankan versi latihannya dengan `cargo run --example ex_ownership`.
+
+## Tugas
+
+1. `ambil_terakhir(v: &mut Vec<String>) -> Option<String>` — ambil pemilik
+   elemen terakhir (bukan clone).
+2. `tanpa_spasi(teks: &str) -> &str` — kembalikan potongan setelah spasi
+   pertama; bila tidak ada spasi, seluruh input. Perhatikan lifetime.
+3. `kata_terpanjang(teks: &str) -> Option<&str>` — kata terpanjang (dipisah
+   spasi). Bila seri, kata yang muncul lebih dulu.
+4. `jumlah_kata(teks: &str) -> usize` tanpa mengalokasi String baru.
+
+## Berkas latihan
+
+```rust title="exercises/intermediate/ex_ownership.rs"
+fn ambil_terakhir(v: &mut Vec<String>) -> Option<String> {
+    // TODO: pikirkan cara mengambil tanpa clone dan tanpa menyalin seluruh Vec.
+    let _ = v;
+    None
+}
+
+fn tanpa_spasi(teks: &str) -> &str {
+    // TODO: pakai split_once atau find. Return type harus terhubung ke `teks`.
+    teks
+}
+
+fn kata_terpanjang(teks: &str) -> Option<&str> {
+    // TODO: max_by_key pada split_whitespace.
+    let _ = teks;
+    None
+}
+
+fn jumlah_kata(teks: &str) -> usize {
+    // TODO: split_whitespace().count() — nol alokasi.
+    let _ = teks;
+    0
+}
+
+fn main() {
+    let mut v = vec![String::from("a"), String::from("b")];
+    println!("terakhir   : {:?}", ambil_terakhir(&mut v));
+    println!("tanpa_spasi: {:?}", tanpa_spasi("halo dunia"));
+    println!("terpanjang : {:?}", kata_terpanjang("aku belajar rust"));
+    println!("jumlah     : {}", jumlah_kata("aku belajar rust"));
+}
+```
+
+<details>
+<summary>Lihat solusi</summary>
+
+```rust title="exercises/intermediate/solutions/ex_ownership.rs"
+fn ambil_terakhir(v: &mut Vec<String>) -> Option<String> {
+    // `pop` memindahkan kepemilikan elemen terakhir keluar dari Vec — tanpa clone.
+    v.pop()
+}
+
+/// Elidasi lifetime: output terikat pada input `teks` (satu-satunya referensi),
+/// jadi tidak perlu menulis `<'a>`.
+fn tanpa_spasi(teks: &str) -> &str {
+    match teks.find(' ') {
+        Some(i) => &teks[i + 1..],
+        None => teks,
+    }
+}
+
+fn kata_terpanjang(teks: &str) -> Option<&str> {
+    // `max_by_key` mengembalikan elemen terakhir yang bernilai maksimum, jadi
+    // untuk seri kita perlu aturan "yang pertama". Solusi: bandingkan manual.
+    let mut terbaik: Option<&str> = None;
+    for kata in teks.split_whitespace() {
+        match terbaik {
+            Some(t) if t.chars().count() >= kata.chars().count() => {}
+            _ => terbaik = Some(kata),
+        }
+    }
+    terbaik
+}
+
+fn jumlah_kata(teks: &str) -> usize {
+    teks.split_whitespace().count()
+}
+
+fn main() {
+    let mut v = vec![String::from("a"), String::from("b")];
+    assert_eq!(ambil_terakhir(&mut v), Some(String::from("b")));
+    assert_eq!(v.len(), 1);
+    assert_eq!(ambil_terakhir(&mut v), Some(String::from("a")));
+    assert_eq!(ambil_terakhir(&mut v), None);
+
+    assert_eq!(tanpa_spasi("halo dunia"), "dunia");
+    assert_eq!(tanpa_spasi("tanpaspasi"), "tanpaspasi");
+
+    assert_eq!(kata_terpanjang("aku belajar rust"), Some("belajar"));
+    // Seri: kata pertama yang menang.
+    assert_eq!(kata_terpanjang("aa bb"), Some("aa"));
+    assert_eq!(kata_terpanjang("   "), None);
+
+    assert_eq!(jumlah_kata("  satu dua  tiga "), 3);
+
+    println!("terakhir   : ambil semua berhasil");
+    println!("tanpa_spasi: {:?}", tanpa_spasi("halo dunia"));
+    println!("terpanjang : {:?}", kata_terpanjang("aku belajar rust"));
+    println!("jumlah     : {}", jumlah_kata("aku belajar rust"));
+}
+```
+
+```bash
+cargo run --example sol_ex_ownership
+```
+</details>

@@ -8,6 +8,12 @@ Penjelasan ditulis dalam **Bahasa Indonesia**; kata kunci, istilah teknis, dan
 identifier tetap dalam bahasa Inggris supaya kamu terbiasa dengan dokumentasi
 asli.
 
+> **Baca sebagai website.** Materi yang sama tersedia sebagai situs dokumentasi
+> dengan pencarian, daftar isi, dan pelacak progres per lesson: jalankan
+> `bun install && bun run dev` lalu buka <http://localhost:4321>. Halaman
+> dokumentasinya ada di `/docs`, dan seluruh lesson dihasilkan langsung dari
+> berkas `.rs` di repo ini.
+
 ## Apa yang ada di sini
 
 ```text
@@ -148,6 +154,80 @@ cargo clippy --all-targets --all-features -- -D warnings
 - Contoh yang sengaja **tidak** bisa dikompilasi berada di
   `02-ownership-and-borrowing/compile-fail/` dan tidak didaftarkan sebagai target.
 - Semua kode diformat dengan `cargo fmt` dan lolos `clippy -D warnings`.
+
+## Website dokumentasi
+
+Repo ini juga berisi situs dokumentasi untuk seluruh materi: halaman panduan,
+satu halaman per lesson, latihan, proyek, dan referensi. Situsnya statis, dibangun
+dengan [Astro](https://astro.build) dan [Fumadocs](https://fumadocs.dev), dan
+memakai beberapa komponen antarmuka dari [beUI](https://beui.dev).
+
+### Prasyarat
+
+[Bun](https://bun.sh) 1.2 atau lebih baru. Kalau belum ada:
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+# atau: npm install -g bun
+export PATH="$HOME/.bun/bin:$PATH"
+bun --version
+```
+
+Rust hanya dibutuhkan untuk menjalankan lesson, bukan untuk membangun situsnya.
+
+### Perintah
+
+Semua perintah dijalankan dari root repository.
+
+```bash
+bun install          # pasang dependency situs (workspace: web/)
+bun run dev          # server pengembangan di http://localhost:4321
+bun run build        # bangun situs statis ke web/dist
+bun run preview      # pratinjau hasil build
+bun run check        # hasilkan ulang halaman docs lalu cek tipe TypeScript
+bun run links:check  # periksa tautan internal (jalankan setelah build)
+```
+
+Untuk mengerjakan hal yang butuh server Rust, jalankan juga:
+
+```bash
+cargo run --bin lab -- 01        # daftar lesson fase 01
+cargo run --example hello1
+```
+
+### Struktur situs
+
+```text
+web/
+├── astro.config.mjs        Astro + integrasi Fumadocs
+├── content/docs/           halaman dokumentasi (MDX)
+│   ├── index.mdx           pengantar
+│   ├── mulai/              setup, instalasi, program pertama
+│   ├── jalur/              empat jalur belajar + pelacak progres
+│   ├── fase/               dihasilkan dari lesson .rs (15 fase, 100 halaman)
+│   ├── latihan/            dihasilkan dari exercises/
+│   ├── proyek/             dihasilkan dari projects/
+│   ├── referensi/          cheatsheet, compiler errors, glosarium
+│   └── tentang/            konvensi, kontribusi, lisensi, peta migrasi
+├── scripts/
+│   ├── build-docs.mjs      generator halaman dari header //! lesson
+│   ├── check-links.mjs     pemeriksa tautan internal
+│   └── install-beui.py     vendor komponen beUI dari registry-nya
+└── src/                    komponen landing, tema, dan integrasi MDX
+```
+
+Halaman di `fase/`, `latihan/`, `proyek/`, dan `referensi/` **dihasilkan** oleh
+`bun run docs:build`. Jangan mengeditnya langsung: ubah berkas `.rs` atau
+Markdown sumbernya, lalu jalankan ulang generator.
+
+### Catatan
+
+- Progres belajar disimpan di `localStorage` browser. Tidak ada akun dan tidak
+  ada data yang dikirim ke server.
+- Peta migrasi konten dari README dan materi lama ke halaman dokumentasi ada di
+  `/docs/tentang/migrasi-konten`.
+- Untuk pratinjau lewat proxy (bukan localhost), set
+  `PREVIEW_ALLOWED_HOSTS=host-anda` saat menjalankan `bun run dev`.
 
 ## Lisensi
 

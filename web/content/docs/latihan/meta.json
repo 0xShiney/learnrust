@@ -1,0 +1,13 @@
+{
+  "title": "Latihan",
+  "pages": [
+    "index",
+    "basics",
+    "collections",
+    "ownership",
+    "data",
+    "errors",
+    "net",
+    "advanced"
+  ]
+}

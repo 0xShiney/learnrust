@@ -1,0 +1,37 @@
+---
+title: 'Fase 02: Ownership, Borrowing, dan Lifetime'
+description: 'Ini fase terpenting di seluruh repo. Kalau ada satu hal yang membuat Rust berbeda, itu adalah aturan ownership. Luangkan waktu; jangan buru-buru.'
+---
+
+Ini fase terpenting di seluruh repo. Kalau ada satu hal yang membuat Rust berbeda, itu adalah aturan ownership. Luangkan waktu; jangan buru-buru.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 02.01 | [Stack, heap, dan move](/docs/fase/02-ownership-and-borrowing/ownership1) | kepemilikan nilai, move semantics, stack vs heap |
+| 02.02 | [`Copy`, `Clone`, dan ownership pada parameter fungsi](/docs/fase/02-ownership-and-borrowing/ownership2) | trait `Copy`, trait `Clone`, passing by value, borrow sebagai alternatif |
+| 02.03 | [Mengembalikan nilai owned dari fungsi](/docs/fase/02-ownership-and-borrowing/ownership3) | return value sebagai pemilik baru, move chain, transformasi data |
+| 02.04 | [Referensi immutable (`&T`)](/docs/fase/02-ownership-and-borrowing/borrowing1) | borrowing, `&T`, deref, banyak peminjam sekaligus |
+| 02.05 | [Referensi mutable dan aturan eksklusif](/docs/fase/02-ownership-and-borrowing/borrowing2) | `&mut T`, aturan XOR (satu penulis atau banyak pembaca) |
+| 02.06 | [Scope referensi dan non-lexical lifetimes](/docs/fase/02-ownership-and-borrowing/borrowing3) | masa hidup referensi, NLL, urutan borrow yang legal |
+| 02.07 | [String slice (`&str`)](/docs/fase/02-ownership-and-borrowing/slices1) | slice `&s[a..b]`, batas karakter, mengembalikan slice dari fungsi |
+| 02.08 | [Slice untuk array dan `Vec` (`&[T]`)](/docs/fase/02-ownership-and-borrowing/slices2) | `&[T]`, `&mut [T]`, pola parameter generik, sub-slice |
+| 02.09 | [Lifetime pada fungsi dan elision](/docs/fase/02-ownership-and-borrowing/lifetimes1) | anotasi `'a`, lifetime elision, hubungan input-output |
+| 02.10 | [Lifetime di dalam struct](/docs/fase/02-ownership-and-borrowing/lifetimes2) | `struct` dengan referensi, `impl` ber-lifetime, kapan memilih owned |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `ownership1` — bisa menjelaskan kenapa `let s2 = s1;` membuat `s1` tidak valid
+- `ownership2` — bisa membedakan tipe `Copy` dengan yang butuh `.clone()`
+- `ownership3` — bisa memindahkan nilai keluar-masuk fungsi tanpa clone
+- `borrowing1` — bisa memakai `&T` dan tahu kenapa lebih murah dari move
+- `borrowing2` — bisa menjelaskan aturan "satu `&mut` atau banyak `&`"
+- `borrowing3` — paham bahwa borrow berakhir di pemakaian terakhir (NLL)
+- `slices1` — bisa menulis fungsi yang menerima `&str`
+- `slices2` — bisa menulis fungsi yang menerima `&[T]`
+- `lifetimes1` — bisa membaca `fn f<'a>(x: &'a str) -> &'a str`
+- `lifetimes2` — bisa menaruh referensi di dalam struct
+- Semua `compile-fail/*.rs` menghasilkan error yang kamu pahami
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

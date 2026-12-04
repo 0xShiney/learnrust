@@ -1,0 +1,25 @@
+---
+title: 'Fase 14: Web Development dengan Axum'
+description: 'Fase ini menyatukan semuanya: async, error handling, serde, routing, middleware, dan testing — menjadi REST API yang benar-benar berjalan.'
+---
+
+Fase ini menyatukan semuanya: async, error handling, serde, routing, middleware, dan testing — menjadi REST API yang benar-benar berjalan.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 14.01 | [Routing dan handler di Axum](/docs/fase/14-web-development/axum1) | `Router`, handler async, `Path`, `Query`, `Json`, `StatusCode`, `IntoResponse` |
+| 14.02 | [CRUD lengkap dengan validasi dan error konsisten](/docs/fase/14-web-development/axum2) | CRUD REST, `Arc<RwLock<...>>` sebagai penyimpanan, validasi, error type |
+| 14.03 | [State, middleware, konfigurasi, graceful shutdown](/docs/fase/14-web-development/axum3) | `State`, `tower_http::trace`, konfigurasi env, shutdown rapi |
+| 14.04 | [Menguji API tanpa membuka port](/docs/fase/14-web-development/axum4) | `tower::ServiceExt::oneshot`, test request/response, `#[tokio::test]` |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `axum1` — bisa menambah route dan membaca `Path`/`Query`
+- `axum2` — CRUD jalan: list, ambil, buat, ubah, hapus
+- `axum2` — validasi mengembalikan 422 dengan pesan jelas
+- `axum3` — log setiap request dan shutdown dengan `Ctrl+C`
+- `axum4` — bisa menulis test API tanpa menjalankan server
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

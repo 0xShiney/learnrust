@@ -1,0 +1,63 @@
+---
+title: Setup dan tooling
+description: Fase 00 tidak berisi lesson Rust, tetapi wajib diselesaikan sebelum fase 01. Isinya memasang compiler, mengenal cargo, dan membiasakan diri membaca pesan compiler.
+---
+
+Fase 00 tidak berisi lesson Rust, tetapi wajib diselesaikan sebelum fase 01.
+Isinya: memasang compiler, mengenal `cargo`, dan membiasakan diri membaca pesan
+compiler.
+
+<Cards>
+  <Card title="Prasyarat" href="/docs/mulai/prasyarat">
+    Toolchain, editor, dan hal lain yang perlu ada sebelum baris pertama.
+  </Card>
+  <Card title="Instalasi" href="/docs/mulai/instalasi">
+    rustup di Linux, macOS, dan Windows, lalu komponen clippy serta rustfmt.
+  </Card>
+  <Card title="Program pertama" href="/docs/mulai/program-pertama">
+    Menjalankan `hello1` dan membaca setiap barisnya.
+  </Card>
+  <Card title="Cara menjalankan lesson" href="/docs/mulai/cara-menjalankan-lesson">
+    Lesson adalah target Cargo, bukan `main.rs` tunggal.
+  </Card>
+  <Card title="Perintah cargo" href="/docs/mulai/perintah-cargo">
+    Referensi `cargo`, `rustc`, `rustup`, `rustfmt`, dan `clippy`.
+  </Card>
+  <Card title="Anatomi proyek" href="/docs/mulai/anatomi-proyek">
+    Isi `Cargo.toml`, `Cargo.lock`, dan struktur direktori.
+  </Card>
+</Cards>
+
+## Checklist fase ini
+
+- [ ] `rustc --version` menampilkan versi (minimal 1.85 untuk edition 2024)
+- [ ] `cargo --version` berjalan
+- [ ] `cargo fmt --version` dan `cargo clippy --version` berjalan
+- [ ] Rust Analyzer aktif di editor (autocomplete dan inline error muncul)
+- [ ] `cargo run` di repo ini mencetak daftar fase
+- [ ] `cargo run --example hello1` mencetak `Halo, Rust!`
+
+## Kenapa Rust
+
+Rust adalah bahasa sistem yang menggabungkan performa setara C/C++ dengan
+keamanan memori tanpa garbage collector. Yang membedakannya:
+
+- **Ownership dan borrowing.** Memori dikelola saat compile-time, tanpa GC dan
+  tanpa `free()` manual.
+- **Zero-cost abstraction.** Iterator, generic, dan trait dikompilasi menjadi
+  kode secepat versi manualnya.
+- **Error handling eksplisit.** `Option` dan `Result` membuat "lupa menangani
+  error" menjadi error kompilasi.
+- **Fearless concurrency.** Compiler menolak data race pada level tipe.
+
+Cocok dipakai untuk CLI tool, backend service, layanan jaringan, embedded,
+WebAssembly, dan komponen yang butuh prediktabilitas performa.
+
+Tidak cocok dipakai sebagai pilihan pertama untuk skrip sekali pakai (lebih cepat
+memakai Python), atau prototipe yang butuh iterasi sangat cepat tanpa memikirkan
+ownership.
+
+## Setelah setup
+
+Lanjut ke [Fase 01: Dasar-dasar Rust](/docs/fase/01-fundamentals). Jangan lompat
+ke fase lain sebelum fase 02 tentang ownership terasa masuk akal.

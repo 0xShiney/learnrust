@@ -1,0 +1,91 @@
+---
+title: '11.04 · Runtime dan #[tokio::main]'
+description: 'executor, reactor, current_thread vs multi_thread, Builder'
+---
+
+`Menengah` · prasyarat `tokio3` · `cargo run --example tokio4`
+
+<LabCallout tone="tujuan">
+kamu bisa menjelaskan apa yang dilakukan runtime, dan membangun runtime secara manual dengan konfigurasi berbeda.
+</LabCallout>
+
+## Konsep
+
+## Kode lengkap
+
+Dijalankan dengan `cargo run --example tokio4`.
+
+```rust title="11-async-and-tokio/examples/tokio4.rs"
+use std::time::Instant;
+use tokio::runtime::Builder;
+use tokio::time::{Duration, sleep};
+
+async fn tugas(nama: &str) -> String {
+    sleep(Duration::from_millis(20)).await;
+    format!("{nama} selesai")
+}
+
+fn main() {
+    // 1. Runtime yang dikonfigurasi manual.
+    let rt = Builder::new_multi_thread()
+        .worker_threads(2)
+        .enable_all()
+        .thread_name("lab-worker")
+        .build()
+        .expect("gagal membuat runtime");
+
+    println!("flavour      : manual multi_thread (2 worker)");
+
+    rt.block_on(async {
+        let mulai = Instant::now();
+        // join! menjalankan keduanya bersamaan (detail di tokio6).
+        let (a, b) = tokio::join!(tugas("a"), tugas("b"));
+        println!("hasil        : {a} dan {b}");
+        println!("waktu        : {} ms", mulai.elapsed().as_millis());
+    });
+
+    // 2. Runtime single-thread: tetap concurrent, tanpa paralelisme CPU.
+    let rt_single = Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .expect("gagal membuat runtime single thread");
+
+    rt_single.block_on(async {
+        let (a, b) = tokio::join!(tugas("x"), tugas("y"));
+        println!("single thread: {a} dan {b}");
+        println!("jumlah worker: 1");
+    });
+
+    // Runtime di-drop di akhir main; semua task yang belum selesai dihentikan.
+}
+```
+
+## Output yang diharapkan
+
+```text
+flavour      : manual multi_thread (2 worker)
+hasil        : a selesai dan b selesai
+waktu        : ~20 ms
+single thread: x selesai dan y selesai
+jumlah worker: 1
+```
+
+## Eksperimen
+
+1. Ubah `worker_threads(2)` menjadi 1. Hasilnya tetap sama untuk tugas I/O;
+   perbedaannya terasa pada kerja CPU (coba `spawn_blocking` di tokio11).
+2. Ganti `.block_on` dengan memanggil `runtime.block_on` dua kali setelah
+   runtime dibuat; setelah `Runtime::drop`, memanggil `block_on` lagi akan
+   panic — runtime sudah ditutup.
+3. Buat runtime `current_thread` lalu spawn task yang `sleep`. Keduanya
+   selesai karena executor bergantian, bukan paralel.
+
+## Latihan
+
+Buat fungsi yang menerima jumlah worker dan mengembalikan `Runtime`. Pakai runtime itu untuk menjalankan `3` task `sleep(20ms)` dan ukur durasinya dengan 1 worker vs 4 worker.
+
+## Kesalahan umum
+
+Membuat runtime baru di dalam async code (runtime di dalam runtime). Hasilnya panic: `Cannot start a runtime from within a runtime`. Runtime dibuat **sekali** di `main` (atau lewat `#[tokio::main]`), lalu diteruskan lewat `.await`.
+
+<LessonProgress slug="/docs/fase/11-async-and-tokio/tokio4" title="11.04 · Runtime dan `#[tokio::main]`" />

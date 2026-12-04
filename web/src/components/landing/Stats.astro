@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: { value: number; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+  {
+    items.map((item) => (
+      <div class="border-t border-[var(--lab-border)] pt-3">
+        <dd class="font-mono text-[26px] leading-none tracking-tight">{item.value}</dd>
+        <dt class="mt-2 text-[12px] leading-snug text-[var(--lab-muted)]">{item.label}</dt>
+      </div>
+    ))
+  }
+</dl>

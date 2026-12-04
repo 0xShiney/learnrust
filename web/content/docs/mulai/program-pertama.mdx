@@ -1,0 +1,66 @@
+---
+title: Program Rust pertama
+description: Menjalankan hello1, membaca outputnya, dan memahami setiap baris kode.
+---
+
+Lesson pertama di repo ini sengaja kecil: satu `fn main`, empat baris keluaran,
+dan tiga hal yang akan kamu pakai di seluruh fase berikutnya.
+
+```bash
+cargo run --example hello1
+```
+
+## Kode
+
+Berkasnya ada di `01-fundamentals/examples/hello1.rs`:
+
+```rust title="01-fundamentals/examples/hello1.rs"
+fn main() {
+    // Macro `println!` mencetak ke stdout + newline.
+    println!("Halo, Rust!");
+
+    // Ekspresi aritmetika dievaluasi lebih dulu, lalu disisipkan ke `{}`.
+    println!("2 + 2 = {}", 2 + 2);
+
+    // Inline placeholder: nama variabel dipakai langsung di dalam string.
+    let lab = "rust-learning-lab";
+    println!("Selamat datang di {lab}");
+
+    // `format!` mengembalikan String. Tanpa `println!`, hasilnya tidak tampil.
+    let sapaan = format!("Halo, {}!", "Rust");
+    println!("{sapaan} (dari format!)");
+}
+```
+
+## Output
+
+```text
+Halo, Rust!
+2 + 2 = 4
+Selamat datang di rust-learning-lab
+Halo, Rust! (dari format!)
+```
+
+## Tiga hal yang perlu kamu ingat
+
+`println!` adalah **macro**, bukan fungsi. Tanda `!` itu bagian dari namanya.
+Macro diperluas saat compile dan bisa menerima jumlah argumen yang berubah-ubah.
+
+`format!` mengembalikan `String` tanpa mencetak apa pun. Kalau kamu lupa
+membungkusnya dengan `println!`, tidak ada yang tampil di terminal.
+
+Placeholder `{nama}` mengambil variabel langsung dari scope, sedangkan `{}`
+mengisi dari argumen berikutnya. Keduanya dipakai bergantian sepanjang repo ini.
+
+## Eksperimen pertama
+
+Hapus `!` dari salah satu `println`, lalu jalankan `cargo check --example hello1`.
+Compiler menjawab dengan `error[E0423]: expected function, found macro 'println'`.
+Mengembalikan tanda `!` memperbaiki error itu. Pola ini, mengubah satu hal kecil
+lalu membaca reaksi compiler, adalah cara tercepat belajar Rust.
+
+## Lanjut
+
+- Lesson lengkapnya, termasuk eksperimen lain dan kesalahan umum:
+  [01.01 Program Rust pertama](/docs/fase/01-fundamentals/hello1).
+- Cara menjalankan lesson lain: [Cara menjalankan lesson](/docs/mulai/cara-menjalankan-lesson).

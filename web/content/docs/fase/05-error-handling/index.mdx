@@ -1,0 +1,26 @@
+---
+title: 'Fase 05: Error Handling'
+description: 'Rust memisahkan dua jenis kegagalan: yang **tidak bisa dipulihkan** (panic!) dan yang **bisa dipulihkan** (Result<T, E>). Fase ini mengajarkan kapan memakai masing-masing dan bagaimana membangun error yang informatif.'
+---
+
+Rust memisahkan dua jenis kegagalan: yang **tidak bisa dipulihkan** (`panic!`) dan yang **bisa dipulihkan** (`Result<T, E>`). Fase ini mengajarkan kapan memakai masing-masing dan bagaimana membangun error yang informatif.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 05.01 | [`Result<T, E>`](/docs/fase/05-error-handling/result1) | `Result`, `Ok`/`Err`, `match`, `map_err`, `unwrap_or_else` |
+| 05.02 | [Operator `?`](/docs/fase/05-error-handling/question1) | `?`, propagasi error, konversi otomatis lewat `From`, `main` -> `Result` |
+| 05.03 | [Error type kustom](/docs/fase/05-error-handling/custom_error1) | enum error, `Display`, `std::error::Error`, `source`, konversi `From` |
+| 05.04 | [`anyhow` vs `thiserror`](/docs/fase/05-error-handling/anyhow_thiserror1) | error crate ekosistem, `context`, kapan memilih yang mana |
+| 05.05 | [`panic!`, `expect`, dan membaca backtrace](/docs/fase/05-error-handling/panic1) | unrecoverable error, unwinding, backtrace, `catch_unwind` |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `result1` — bisa memakai `?`-style branching dengan `match`
+- `question1` — paham bahwa `?` memanggil `From::from` pada error
+- `custom_error1` — berhasil membuat error enum + `Display` + `Error`
+- `anyhow_thiserror1` — bisa memilih crate yang tepat beserta alasannya
+- `panic1` — bisa membaca backtrace dan tahu kapan panic tepat
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

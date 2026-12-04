@@ -1,0 +1,67 @@
+---
+title: Jalur menengah
+description: Trait, generic, smart pointer, concurrency, async, dan jaringan. Fase 06 sampai 12.
+---
+
+## Untuk siapa
+
+Kamu sudah nyaman dengan ownership dan `Result`, dan ingin menulis kode yang bisa
+dipakai ulang serta berjalan bersamaan tanpa menebak-nebak.
+
+## Prasyarat
+
+Fase 01 sampai 05 selesai, atau kamu sudah pernah menulis Rust produktif dan
+hanya butuh bagian trait, concurrency, serta async.
+
+## Yang akan kamu bisa
+
+Menulis generic dengan trait bound yang tepat, memilih antara `dyn Trait` dan
+generic, menjelaskan kapan `Rc<RefCell<T>>` diperlukan dan kapan justru salah,
+memakai `Arc<Mutex<T>>` dengan benar, serta memakai tokio tanpa menebak kapan
+harus `spawn`, `join!`, atau `spawn_blocking`.
+
+## Urutan lesson
+
+<PathProgress
+  items={[
+    { slug: '/docs/fase/06-traits-generics-and-lifetimes/generics1', label: 'Generic dan bound' },
+    { slug: '/docs/fase/06-traits-generics-and-lifetimes/traits1', label: 'Trait' },
+    { slug: '/docs/fase/06-traits-generics-and-lifetimes/traits2', label: 'Trait lanjutan' },
+    { slug: '/docs/fase/06-traits-generics-and-lifetimes/trait_objects1', label: 'Trait object' },
+    { slug: '/docs/fase/06-traits-generics-and-lifetimes/associated_types1', label: 'Associated type' },
+    { slug: '/docs/fase/07-modules-and-crates/modules1', label: 'Modul dan path' },
+    { slug: '/docs/fase/07-modules-and-crates/modules3', label: 'Library crate' },
+    { slug: '/docs/fase/08-testing-and-debugging/tests1', label: 'Unit test' },
+    { slug: '/docs/fase/08-testing-and-debugging/tests2', label: 'Integration test' },
+    { slug: '/docs/fase/08-testing-and-debugging/debug1', label: 'Debugging' },
+    { slug: '/docs/fase/09-memory-and-smart-pointers/box1', label: 'Box' },
+    { slug: '/docs/fase/09-memory-and-smart-pointers/rc1', label: 'Rc' },
+    { slug: '/docs/fase/09-memory-and-smart-pointers/refcell1', label: 'RefCell' },
+    { slug: '/docs/fase/09-memory-and-smart-pointers/weak1', label: 'Weak dan siklus' },
+    { slug: '/docs/fase/10-concurrency/threads1', label: 'Thread' },
+    { slug: '/docs/fase/10-concurrency/channels1', label: 'Channel' },
+    { slug: '/docs/fase/10-concurrency/shared_state1', label: 'Shared state' },
+    { slug: '/docs/fase/10-concurrency/atomics1', label: 'Atomic' },
+    { slug: '/docs/fase/11-async-and-tokio/tokio1', label: 'Future dan await' },
+    { slug: '/docs/fase/11-async-and-tokio/tokio3', label: 'spawn dan JoinHandle' },
+    { slug: '/docs/fase/11-async-and-tokio/tokio5', label: 'join! dan select!' },
+    { slug: '/docs/fase/11-async-and-tokio/tokio9', label: 'Channel async' },
+    { slug: '/docs/fase/11-async-and-tokio/tokio11', label: 'spawn_blocking' },
+    { slug: '/docs/fase/12-networking/tcp1', label: 'TCP client dan server' },
+    { slug: '/docs/fase/12-networking/http_client1', label: 'HTTP client' }
+  ]}
+/>
+
+## Yang dikerjakan setelah itu
+
+1. Latihan [Errors](/docs/latihan/errors) dan [Net](/docs/latihan/net).
+2. Proyek [Concurrent File Processor](/docs/proyek/05-concurrent-file-processor) dan
+   [Async Task Runner](/docs/proyek/06-async-task-runner).
+3. Lanjut ke [Jalur praktik](/docs/jalur/praktik).
+
+## Catatan tentang async
+
+Fase 11 punya 16 lesson karena async di Rust bukan satu fitur, melainkan
+kombinasi future, executor, dan aturan pin. Kerjakan berurutan; melewati
+`tokio1` sampai `tokio4` membuat `select!` dan `spawn_blocking` terasa seperti
+sihir.

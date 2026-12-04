@@ -1,0 +1,21 @@
+{
+  "title": "Fase",
+  "pages": [
+    "index",
+    "01-fundamentals",
+    "02-ownership-and-borrowing",
+    "03-data-types-and-collections",
+    "04-structs-enums-and-pattern-matching",
+    "05-error-handling",
+    "06-traits-generics-and-lifetimes",
+    "07-modules-and-crates",
+    "08-testing-and-debugging",
+    "09-memory-and-smart-pointers",
+    "10-concurrency",
+    "11-async-and-tokio",
+    "12-networking",
+    "13-databases",
+    "14-web-development",
+    "15-advanced-rust"
+  ]
+}

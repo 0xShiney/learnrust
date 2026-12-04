@@ -1,0 +1,12 @@
+{
+  "title": "Fase 10",
+  "pages": [
+    "index",
+    "threads1",
+    "channels1",
+    "shared_state1",
+    "atomics1",
+    "parallel1",
+    "deadlock1"
+  ]
+}

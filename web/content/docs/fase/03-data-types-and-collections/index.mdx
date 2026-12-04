@@ -1,0 +1,30 @@
+---
+title: 'Fase 03: Struktur Data dan Koleksi'
+description: 'Sekarang kamu sudah paham ownership. Fase ini mengisi "kotak alat" harian: Vec, HashMap, HashSet, dan iterator — empat benda yang akan kamu pakai hampir di setiap program Rust.'
+---
+
+Sekarang kamu sudah paham ownership. Fase ini mengisi "kotak alat" harian: `Vec`, `HashMap`, `HashSet`, dan iterator — empat benda yang akan kamu pakai hampir di setiap program Rust.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 03.01 | [`Vec<T>`](/docs/fase/03-data-types-and-collections/vec1) | `Vec`, push/pop, indexing vs `get`, `retain`, `drain`, kapasitas |
+| 03.02 | [`HashMap<K, V>`](/docs/fase/03-data-types-and-collections/hashmap1) | map key-value, `entry` API, iterasi tidak berurutan |
+| 03.03 | [`HashSet<T>`](/docs/fase/03-data-types-and-collections/hashset1) | himpunan, deduplikasi, `union`, `intersection`, `difference` |
+| 03.04 | [Iterator: `iter`, `iter_mut`, `into_iter`](/docs/fase/03-data-types-and-collections/iterators1) | tiga cara iterasi, `map`, `filter`, `collect`, lazy |
+| 03.05 | [`fold`, `sum`, `enumerate`, dan rantai iterator](/docs/fase/03-data-types-and-collections/iterators2) | konsumen iterator, `fold` sebagai akumulator umum, `scan`, `take` |
+| 03.06 | [Sorting dan searching](/docs/fase/03-data-types-and-collections/sorting1) | `sort`, `sort_by_key`, `sort_by`, `binary_search`, `partial_cmp` |
+| 03.07 | [Studi kasus: word count](/docs/fase/03-data-types-and-collections/wordcount1) | gabungan `HashMap`, `Vec`, iterator, slice, sorting |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `vec1` — bisa memilih antara `v[i]` dan `v.get(i)`
+- `hashmap1` — bisa memakai `entry().or_insert()`
+- `hashset1` — bisa menghitung irisan dua himpunan
+- `iterators1` — paham beda `iter`, `iter_mut`, `into_iter`
+- `iterators2` — bisa memakai `fold` menggantikan loop manual
+- `sorting1` — bisa mengurutkan struct dengan `sort_by_key`
+- `wordcount1` — berhasil mengerjakan studi kasus tanpa melihat solusi
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

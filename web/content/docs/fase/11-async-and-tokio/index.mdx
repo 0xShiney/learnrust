@@ -1,0 +1,48 @@
+---
+title: 'Fase 11: Async Rust dan Tokio'
+description: 'Ini fase terbesar di repo. Async bukan "thread yang lebih cepat"; ia adalah model eksekusi berbeda untuk pekerjaan yang **menunggu** (I/O), dijalankan oleh sebuah **runtime**.'
+---
+
+Ini fase terbesar di repo. Async bukan "thread yang lebih cepat"; ia adalah model eksekusi berbeda untuk pekerjaan yang **menunggu** (I/O), dijalankan oleh sebuah **runtime**.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 11.01 | [Kenapa async ada, dan kenapa future itu lazy](/docs/fase/11-async-and-tokio/tokio1) | masalah I/O blocking, future, lazy evaluation |
+| 11.02 | [`async fn` dan `.await`](/docs/fase/11-async-and-tokio/tokio2) | `async fn`, `.await`, state machine, eksekusi sekuensial |
+| 11.03 | [Future sebagai nilai](/docs/fase/11-async-and-tokio/tokio3) | `impl Future`, `Pin<Box<dyn Future>>`, menyimpan future di koleksi |
+| 11.04 | [Runtime dan `#[tokio::main]`](/docs/fase/11-async-and-tokio/tokio4) | executor, reactor, `current_thread` vs `multi_thread`, `Builder` |
+| 11.05 | [`tokio::spawn` dan `JoinHandle`](/docs/fase/11-async-and-tokio/tokio5) | task, `spawn`, `JoinHandle`, `JoinError`, `'static` requirement |
+| 11.06 | [`tokio::join!` dan konkurensi](/docs/fase/11-async-and-tokio/tokio6) | concurrent vs sequential, `join!`, `try_join!`, pengukuran waktu |
+| 11.07 | [`tokio::select!`](/docs/fase/11-async-and-tokio/tokio7) | menunggu yang pertama selesai, `else` branch, membatalkan future |
+| 11.08 | [Timer: `sleep`, `interval`, `timeout`](/docs/fase/11-async-and-tokio/tokio8) | timer async, `timeout`, `interval`, `MissedTickBehavior` |
+| 11.09 | [Channel async dan backpressure](/docs/fase/11-async-and-tokio/tokio9) | `tokio::sync::mpsc`, bounded vs unbounded, backpressure, `watch` |
+| 11.10 | [Shared state async: `tokio::sync::Mutex`](/docs/fase/11-async-and-tokio/tokio10) | `tokio::sync::Mutex`, `RwLock`, `Semaphore`, kenapa bukan `std::sync::Mutex` |
+| 11.11 | [Kerja CPU-bound dan `spawn_blocking`](/docs/fase/11-async-and-tokio/tokio11) | blocking vs async, `spawn_blocking`, batas worker, CPU vs I/O |
+| 11.12 | [`tokio::fs` dan I/O file async](/docs/fase/11-async-and-tokio/tokio12) | `tokio::fs`, `AsyncBufReadExt`/`AsyncWriteExt`, buffering, error I/O |
+| 11.13 | [TCP async: server dan client](/docs/fase/11-async-and-tokio/tokio13) | `TcpListener`, `TcpStream`, framing baris, task per koneksi |
+| 11.14 | [HTTP async dengan `reqwest`](/docs/fase/11-async-and-tokio/tokio14) | client HTTP, JSON dengan serde, timeout, retry, connection pooling |
+| 11.15 | [Stream async dan backpressure](/docs/fase/11-async-and-tokio/tokio15) | `Stream`, `then`, `filter`, `collect`, backpressure, `JoinSet` |
+| 11.16 | [Pembatalan, timeout, dan graceful shutdown](/docs/fase/11-async-and-tokio/tokio16) | drop = cancellation, `abort`, shutdown signal, drain task |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `tokio1` — bisa menjelaskan kenapa future tidak jalan tanpa `await`
+- `tokio2` — bisa menunjukkan bedanya sekuensial vs `join!` lewat waktu
+- `tokio3` — bisa menyimpan future di variabel lalu menjalankannya nanti
+- `tokio4` — bisa memilih flavor runtime dan menjelaskan akibatnya
+- `tokio5` — bisa spawn task dan menangani `JoinError`
+- `tokio6` — bisa menjelaskan kenapa `join!` lebih cepat dari dua `await`
+- `tokio7` — bisa memakai `select!` untuk timeout manual
+- `tokio8` — bisa memakai `interval` dan `timeout`
+- `tokio9` — bisa menjelaskan backpressure pada bounded channel
+- `tokio10` — bisa memakai `tokio::sync::Mutex` dengan benar
+- `tokio11` — bisa memindahkan kerja CPU ke `spawn_blocking`
+- `tokio12` — bisa membaca/menulis file async
+- `tokio13` — bisa menjalankan server TCP async dan client-nya
+- `tokio14` — bisa memanggil HTTP API dengan `reqwest` async
+- `tokio15` — bisa memakai `StreamExt` dan membatasi konkurensi
+- `tokio16` — bisa membatalkan task secara aman dan graceful shutdown
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

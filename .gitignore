@@ -5,3 +5,9 @@
 .env.local
 .DS_Store
 /sandbox/out.txt
+
+# website
+node_modules/
+web/dist/
+web/.astro/
+web/.screens/

@@ -1,0 +1,374 @@
+---
+import Site from '@/layouts/Site.astro';
+import Stats from '@/components/landing/Stats.astro';
+import { HeroActions } from '@/components/landing/HeroActions';
+import CodeSample from '@/components/landing/CodeSample.astro';
+import { Faq } from '@/components/landing/Faq';
+import { getPhases, getProjects, getExercises, getStats, getLessonSource } from '@/lib/lab-data';
+import { docsRoute, repoUrl } from '@/lib/shared';
+
+const phases = getPhases();
+const taught = phases.filter((phase) => phase.lessons.length > 0);
+const projects = getProjects();
+const exercises = getExercises();
+const stats = getStats();
+
+const sample = getLessonSource('01-fundamentals/examples/variables1.rs');
+
+const paths = [
+  {
+    id: 'pemula',
+    name: 'Baru mulai',
+    who: 'Belum pernah menulis Rust, atau baru memasang rustup.',
+    outcome: 'Bisa menjalankan contoh, membaca pesan compiler, dan menjelaskan kenapa variabel bersifat immutable.',
+    chapters: 'Fase 00 sampai 02',
+    href: `${docsRoute}/jalur/pemula`,
+  },
+  {
+    id: 'fundamental',
+    name: 'Fondasi Rust',
+    who: 'Sudah bisa menulis fungsi dan loop, ingin aturan tipe serta ownership-nya jelas.',
+    outcome: 'Nyaman dengan enum, pattern matching, Result, dan menulis error type sendiri.',
+    chapters: 'Fase 01 sampai 05',
+    href: `${docsRoute}/jalur/fundamental`,
+  },
+  {
+    id: 'menengah',
+    name: 'Menengah',
+    who: 'Sudah paham ownership dan ingin kode yang bisa dipakai ulang serta berjalan bersamaan.',
+    outcome: 'Bisa menulis generic dengan trait bound, memilih iterator, dan memakai tokio tanpa menebak.',
+    chapters: 'Fase 06 sampai 12',
+    href: `${docsRoute}/jalur/menengah`,
+  },
+  {
+    id: 'praktik',
+    name: 'Praktik',
+    who: 'Ingin membangun layanan nyata: REST API, database, dan pekerjaan paralel.',
+    outcome: 'Punya API berjalan dengan test, koneksi PostgreSQL, dan satu proyek akhir yang utuh.',
+    chapters: 'Fase 13 sampai 15, lalu projects/',
+    href: `${docsRoute}/jalur/praktik`,
+  },
+];
+
+const facts = [
+  { value: stats.phases, label: 'fase berurutan, dari setup sampai unsafe' },
+  { value: stats.examples, label: 'contoh Rust yang dikompilasi repo ini' },
+  { value: stats.projects, label: 'proyek dengan README dan langkah kerja' },
+  { value: stats.exercises, label: 'latihan bertingkat dengan solusi terpisah' },
+];
+---
+
+<Site
+  title="LearnRust · Rust Learning Lab"
+  description="Materi Rust berbahasa Indonesia: 16 fase berurutan, contoh yang bisa dijalankan, latihan bersolusi, dan 10 proyek."
+>
+  <!-- Hero: what it is, who it is for, and the first action. -->
+  <section class="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:pt-20">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
+      <div class="min-w-0">
+        <h1 class="max-w-xl text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[44px]">
+          Belajar Rust dari nol, dengan contoh yang
+          <span class="font-serif text-[1.06em] font-normal italic"> benar-benar berjalan</span>.
+        </h1>
+        <p class="mt-5 max-w-lg text-[15px] leading-[1.7] text-[var(--lab-muted)]">
+          Rust Learning Lab menyusun 16 fase: ownership, trait, iterator, async, jaringan, database,
+          sampai <code class="font-mono text-[13px]">unsafe</code>. Setiap lesson punya penjelasan,
+          kode yang dijalankan sebelum publikasi, output apa adanya, eksperimen, dan latihan.
+        </p>
+
+        <div class="mt-7">
+          <HeroActions client:load docsUrl={`${docsRoute}`} repoUrl={repoUrl} />
+        </div>
+
+        <ul class="mt-10 grid max-w-lg grid-cols-1 gap-x-8 gap-y-2 font-mono text-[12px] text-[var(--lab-muted)] sm:grid-cols-2">
+          <li><span class="text-[var(--lab-ink)]">stable</span> · edition 2024, rustc ≥ 1.85</li>
+          <li><span class="text-[var(--lab-ink)]">bahasa</span> · penjelasan Indonesia</li>
+          <li><span class="text-[var(--lab-ink)]">target</span> · satu package, {stats.examples} example</li>
+          <li><span class="text-[var(--lab-ink)]">lisensi</span> · MIT OR Apache-2.0</li>
+        </ul>
+      </div>
+
+      <div class="min-w-0 lg:pt-1">
+        <CodeSample
+          filename="01-fundamentals/examples/variables1.rs"
+          code={sample.code}
+          output={sample.output}
+          run="cargo run --example variables1"
+          href={`${docsRoute}/fase/01-fundamentals/variables1`}
+        />
+        <p class="mt-3 text-[12px] leading-relaxed text-[var(--lab-muted)]">
+          Lesson 01.02. Sumber dan blok output diambil dari file lesson saat situs ini dibangun.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <Stats items={facts} />
+    </div>
+  </section>
+
+  <!-- How one lesson actually works. -->
+  <section class="border-y border-[var(--lab-border)] bg-[var(--lab-surface)]/60">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Satu lesson, satu example</h2>
+          <p class="mt-3 max-w-sm text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+            Lesson bukan file <code class="font-mono text-[12.5px]">main.rs</code> tunggal. Setiap
+            lesson adalah target Cargo sendiri, jadi kamu bisa menjalankannya, merusaknya, dan
+            melihat compiler bereaksi.
+          </p>
+          <a
+            href={`${docsRoute}/mulai/cara-menjalankan-lesson`}
+            class="mt-5 inline-block text-[13px] font-medium underline decoration-[var(--lab-border)] underline-offset-4 hover:decoration-[var(--lab-ink)]"
+            >Cara menjalankan lesson di dokumentasi</a
+          >
+        </div>
+
+        <ol class="divide-y divide-[var(--lab-border)] border-y border-[var(--lab-border)]">
+          {
+            [
+              {
+                n: '01',
+                title: 'Jalankan contohnya',
+                body: 'Baca output yang sebenarnya sebelum membaca penjelasan.',
+                cmd: 'cargo run --example variables1',
+              },
+              {
+                n: '02',
+                title: 'Baca penjelasan dan bagian eksperimen',
+                body: 'Setiap lesson menutup dengan kesalahan umum yang sering terjadi.',
+                cmd: 'cargo doc --no-deps --open',
+              },
+              {
+                n: '03',
+                title: 'Rusak dengan sengaja',
+                body: 'Hapus mut, ubah tipe, pindahkan nilai. Compiler mengajari lebih cepat dari artikel.',
+                cmd: 'cargo check --example variables1',
+              },
+              {
+                n: '04',
+                title: 'Kerjakan latihan, baru bandingkan solusi',
+                body: 'Latihan bisa dikompilasi sejak awal dan menandai bagian TODO.',
+                cmd: 'cargo run --example ex_basics',
+              },
+            ].map((step) => (
+              <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 py-4">
+                <span class="font-mono text-[12px] text-[var(--lab-muted)]">{step.n}</span>
+                <div>
+                  <p class="text-[14px] font-medium">{step.title}</p>
+                  <p class="mt-1 text-[13px] leading-relaxed text-[var(--lab-muted)]">{step.body}</p>
+                  <code class="mt-2 block w-fit rounded bg-[var(--lab-card)] px-2 py-1 font-mono text-[11.5px] text-[var(--lab-muted)]"
+                    >{step.cmd}</code
+                  >
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phases: the actual curriculum, in order. -->
+  <section id="fase" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Fase 00 sampai 15</h2>
+        <p class="mt-2 max-w-lg text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+          Urutannya disengaja. Fase 02 tentang ownership menentukan apakah fase berikutnya terasa
+          masuk akal atau tidak.
+        </p>
+      </div>
+      <a class="text-[13px] underline decoration-[var(--lab-border)] underline-offset-4" href={`${docsRoute}/fase`}
+        >Lihat semua fase</a
+      >
+    </div>
+
+    <div class="mt-8 grid gap-x-10 sm:grid-cols-2">
+      {
+        phases.map((phase) => (
+          <a
+            href={phase.lessons.length ? `${docsRoute}/fase/${phase.slug}` : `${docsRoute}/mulai`}
+            class="group flex min-w-0 items-baseline gap-4 border-t border-[var(--lab-border)] py-3 transition-colors hover:bg-[var(--lab-surface)]/70"
+          >
+            <span class="w-6 shrink-0 font-mono text-[12px] text-[var(--lab-muted)]">
+              {phase.number}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[14px] font-medium group-hover:underline group-hover:decoration-[var(--lab-border)] group-hover:underline-offset-4">
+                {phase.title}
+              </span>
+              <span class="mt-0.5 block truncate text-[12px] text-[var(--lab-muted)]">
+                {phase.summary}
+              </span>
+            </span>
+            <span class="shrink-0 font-mono text-[11px] text-[var(--lab-muted)]">
+              {phase.lessons.length > 0 ? `${phase.lessons.length} lesson` : 'panduan'}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-4 font-mono text-[11.5px] text-[var(--lab-muted)]">
+      {taught.length} fase berisi lesson, {stats.examples} contoh terdaftar di Cargo.toml.
+    </p>
+  </section>
+
+  <!-- Learning paths. -->
+  <section id="jalur" class="scroll-mt-20 border-y border-[var(--lab-border)]">
+    <div class="mx-auto max-w-6xl px-5 py-16">
+      <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Empat jalur, satu isi materi</h2>
+      <p class="mt-2 max-w-xl text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+        Semua jalur memakai lesson yang sama. Yang berbeda adalah titik mulai dan seberapa jauh kamu
+        melangkah sebelum berhenti untuk membangun sesuatu.
+      </p>
+
+      <div class="mt-8 divide-y divide-[var(--lab-border)] border-y border-[var(--lab-border)]">
+        {
+          paths.map((path) => (
+            <div class="grid gap-3 py-5 sm:grid-cols-[140px_minmax(0,1fr)_minmax(0,1.1fr)] sm:gap-6">
+              <div>
+                <p class="text-[14px] font-medium">{path.name}</p>
+                <p class="mt-1 font-mono text-[11px] text-[var(--lab-muted)]">{path.chapters}</p>
+              </div>
+              <p class="text-[13px] leading-relaxed text-[var(--lab-muted)]">{path.who}</p>
+              <div>
+                <p class="text-[13px] leading-relaxed">{path.outcome}</p>
+                <a
+                  class="mt-2 inline-block text-[12px] underline decoration-[var(--lab-border)] underline-offset-4"
+                  href={path.href}>Rincian jalur</a
+                >
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice: exercises and projects, side by side, different shapes. -->
+  <section class="mx-auto max-w-6xl px-5 py-16">
+    <div class="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <div id="latihan" class="scroll-mt-20">
+        <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Latihan</h2>
+        <p class="mt-2 text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+          Tujuh latihan bertingkat. File latihannya sudah bisa dikompilasi, jadi kamu bisa langsung
+          mengubah dan menjalankannya.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {
+            exercises.map((exercise, index) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 w-4 shrink-0 font-mono text-[11px] text-[var(--lab-muted)]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div class="min-w-0">
+                  <a
+                    class="text-[13.5px] font-medium hover:underline hover:decoration-[var(--lab-border)] hover:underline-offset-4"
+                    href={`${docsRoute}/latihan/${exercise.slug}`}
+                  >
+                    {exercise.title.replace(/^Latihan\s+/, '')}
+                  </a>
+                  <p class="mt-0.5 font-mono text-[11px] text-[var(--lab-muted)]">
+                    {exercise.level} · {exercise.run}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div id="proyek" class="scroll-mt-20">
+        <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Proyek</h2>
+        <p class="mt-2 max-w-lg text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+          Sepuluh proyek dengan kebutuhan tertulis, langkah pengerjaan, dan cara menjalankannya.
+          Proyek 10 menggabungkan REST API, database, dan pekerjaan latar.
+        </p>
+        <table class="mt-6 w-full text-left text-[13px]">
+          <thead>
+            <tr class="border-b border-[var(--lab-border)] font-mono text-[11px] text-[var(--lab-muted)]">
+              <th class="py-2 font-normal">#</th>
+              <th class="py-2 font-normal">proyek</th>
+              <th class="py-2 font-normal">bin</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              projects.map((project) => (
+                <tr class="border-b border-[var(--lab-border)] last:border-0">
+                  <td class="py-2 font-mono text-[11px] text-[var(--lab-muted)]">{project.number}</td>
+                  <td class="py-2">
+                    <a
+                      class="hover:underline hover:decoration-[var(--lab-border)] hover:underline-offset-4"
+                      href={`${docsRoute}/proyek/${project.slug}`}
+                    >
+                      {project.title}
+                    </a>
+                  </td>
+                  <td class="py-2 font-mono text-[11px] text-[var(--lab-muted)]">{project.bin}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions people actually ask before starting. -->
+  <section class="border-y border-[var(--lab-border)] bg-[var(--lab-surface)]/60">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)]">
+      <div>
+        <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Sebelum mulai</h2>
+        <p class="mt-2 max-w-xs text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+          Pertanyaan yang paling sering muncul saat orang membuka repo ini.
+        </p>
+      </div>
+      <div class="min-w-0">
+        <Faq client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Open source and contribution. -->
+  <section id="kontribusi" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <h2 class="text-[22px] font-semibold tracking-[-0.01em]">Repo yang bisa kamu periksa</h2>
+        <p class="mt-2 max-w-md text-[14px] leading-[1.7] text-[var(--lab-muted)]">
+          Semua materi ada di satu package Cargo. Kalau kamu menemukan penjelasan yang salah atau
+          contoh yang tidak jalan, buka issue. Kalau ingin menambah lesson, ikuti konvensi yang sama:
+          header metadata, penjelasan, output nyata, eksperimen, latihan, dan kesalahan umum.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
+          <a class="underline decoration-[var(--lab-border)] underline-offset-4" href={repoUrl}>GitHub</a>
+          <a
+            class="underline decoration-[var(--lab-border)] underline-offset-4"
+            href={`${docsRoute}/tentang/konvensi-repo`}>Konvensi repo</a
+          >
+          <a
+            class="underline decoration-[var(--lab-border)] underline-offset-4"
+            href={`${docsRoute}/tentang/kontribusi`}>Kontribusi</a
+          >
+          <a class="underline decoration-[var(--lab-border)] underline-offset-4" href={`${docsRoute}/tentang/lisensi`}
+            >Lisensi</a
+          >
+        </div>
+      </div>
+
+      <div class="min-w-0 rounded-xl border border-[var(--lab-border)] bg-[var(--lab-card)] p-4">
+        <p class="font-mono text-[11px] text-[var(--lab-muted)]">perintah validasi repo ini</p>
+        <pre class="mt-2 overflow-x-auto font-mono text-[12.5px] leading-[1.8]"><code>cargo fmt --check
+cargo check --all-targets
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets</code></pre>
+        <p class="mt-3 border-t border-[var(--lab-border)] pt-3 text-[12px] leading-relaxed text-[var(--lab-muted)]">
+          Empat perintah ini yang dipakai untuk memastikan {stats.examples} contoh,
+          {stats.projects} proyek, dan {stats.exercises} latihan tetap konsisten dengan dokumentasi.
+        </p>
+      </div>
+    </div>
+  </section>
+</Site>

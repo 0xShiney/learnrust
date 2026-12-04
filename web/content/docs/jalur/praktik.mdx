@@ -1,0 +1,62 @@
+---
+title: Jalur praktik
+description: REST API, PostgreSQL, dan proyek akhir. Fase 12 sampai 15 lalu folder projects.
+---
+
+## Untuk siapa
+
+Kamu ingin membangun layanan nyata, bukan hanya menjalankan contoh. Jalur ini
+paling berguna kalau kamu sudah menyelesaikan fase 05 dan sebagian fase 11.
+
+## Prasyarat
+
+Fase 05 (error handling) dan fase 11 (async). Untuk lesson database, kamu butuh
+PostgreSQL; repo menyediakan `13-databases/docker-compose.yml` kalau kamu memakai
+Docker.
+
+## Yang akan kamu bisa
+
+Menulis REST API dengan Axum beserta test-nya, memakai `sqlx` dengan parameter
+terikat dan pool koneksi, memisahkan akses data dengan repository pattern, serta
+membaca dan menulis kode `unsafe` yang punya alasan jelas.
+
+## Urutan lesson
+
+<PathProgress
+  items={[
+    { slug: '/docs/fase/12-networking/tcp1', label: 'TCP client dan server' },
+    { slug: '/docs/fase/12-networking/http_server1', label: 'HTTP server dari nol' },
+    { slug: '/docs/fase/12-networking/retry1', label: 'Retry dan backoff' },
+    { slug: '/docs/fase/13-databases/postgres1', label: 'PostgreSQL dengan sqlx' },
+    { slug: '/docs/fase/13-databases/pool1', label: 'Connection pool' },
+    { slug: '/docs/fase/13-databases/repository1', label: 'Repository pattern' },
+    { slug: '/docs/fase/14-web-development/axum1', label: 'Axum: routing' },
+    { slug: '/docs/fase/14-web-development/axum2', label: 'Axum: CRUD' },
+    { slug: '/docs/fase/14-web-development/axum3', label: 'Axum: middleware' },
+    { slug: '/docs/fase/14-web-development/axum4', label: 'Axum: test API' },
+    { slug: '/docs/fase/15-advanced-rust/macros1', label: 'Macro declarative' },
+    { slug: '/docs/fase/15-advanced-rust/build1', label: 'Build script' },
+    { slug: '/docs/fase/15-advanced-rust/pin1', label: 'Pin' },
+    { slug: '/docs/fase/15-advanced-rust/unsafe1', label: 'unsafe' },
+    { slug: '/docs/fase/15-advanced-rust/ffi_layout1', label: 'FFI dan layout' },
+    { slug: '/docs/fase/15-advanced-rust/perf1', label: 'Performa' }
+  ]}
+/>
+
+Progres proyek tidak dilacak di sini; tandai sendiri setelah `cargo test --bin`
+untuk proyek tersebut lolos.
+
+## Proyek yang dikerjakan
+
+| Proyek | Yang dilatih | Butuh |
+| --- | --- | --- |
+| [REST API](/docs/proyek/08-rest-api) | Axum, validasi, test tanpa port | — |
+| [TCP Chat Server](/docs/proyek/07-tcp-chat-server) | broadcast, `select!`, mode demo | — |
+| [PostgreSQL CRUD](/docs/proyek/09-postgres-crud) | sqlx, subcommand, laporan error | PostgreSQL |
+| [TaskHub](/docs/proyek/10-final-project) | API lengkap plus persistensi | — |
+
+## Setelah jalur ini
+
+Ganti penyimpanan JSON di TaskHub dengan PostgreSQL, tambahkan autentikasi, lalu
+tulis test integrasi yang menjalankan dua instance server. Setelah itu kamu sudah
+memegang sebagian besar hal yang dibutuhkan untuk memelihara layanan Rust kecil.

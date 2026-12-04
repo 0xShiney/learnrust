@@ -1,0 +1,37 @@
+---
+interface Props {
+  filename: string;
+  code: string;
+  output: string;
+  run: string;
+  href: string;
+}
+
+const { filename, code, output, run, href } = Astro.props;
+---
+
+<div class="min-w-0 overflow-hidden rounded-xl border border-[var(--lab-border)] bg-[var(--lab-card)]">
+  <div
+    class="flex items-center justify-between gap-3 border-b border-[var(--lab-border)] px-3 py-2"
+  >
+    <span class="truncate font-mono text-[11.5px] text-[var(--lab-muted)]">{filename}</span>
+    <a
+      href={href}
+      class="shrink-0 font-mono text-[11.5px] text-[var(--lab-muted)] underline decoration-[var(--lab-border)] underline-offset-4 hover:text-[var(--lab-ink)]"
+    >
+      buka lesson
+    </a>
+  </div>
+
+  <pre
+    class="max-h-[336px] overflow-auto px-4 py-3 font-mono text-[12.5px] leading-[1.65]"><code
+      >{code}</code></pre
+  >
+
+  <div class="border-t border-[var(--lab-border)] px-4 py-3">
+    <p class="font-mono text-[11px] text-[var(--lab-muted)]">
+      <span class="text-[var(--lab-accent)]">$</span> {run}
+    </p>
+    <pre class="mt-1.5 overflow-x-auto font-mono text-[12.5px] leading-[1.65]"><code>{output}</code></pre>
+  </div>
+</div>

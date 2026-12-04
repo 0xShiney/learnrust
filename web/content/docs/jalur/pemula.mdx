@@ -1,0 +1,54 @@
+---
+title: Jalur pemula
+description: Untuk yang belum pernah menulis Rust. Fase 01 sampai awal fase 02, sekitar 15 lesson.
+---
+
+## Untuk siapa
+
+Kamu belum pernah menulis Rust, atau baru memasang `rustup` dan belum menjalankan
+apa pun. Kamu sudah familiar dengan variabel, fungsi, dan loop dari bahasa lain.
+
+## Prasyarat
+
+Toolchain terpasang dan `cargo run --example hello1` berhasil. Kalau belum,
+mulai dari [Instalasi](/docs/mulai/instalasi).
+
+## Yang akan kamu bisa
+
+Menjalankan dan mengubah contoh sendiri, membaca pesan compiler tanpa panik,
+menjelaskan kenapa binding di Rust immutable secara default, dan menjelaskan
+perbedaan move, borrow, serta slice.
+
+## Urutan lesson
+
+<PathProgress
+  items={[
+    { slug: '/docs/fase/01-fundamentals/hello1', label: 'Program Rust pertama' },
+    { slug: '/docs/fase/01-fundamentals/variables1', label: 'Variabel dan immutability' },
+    { slug: '/docs/fase/01-fundamentals/variables2', label: 'const, static, dan shadowing' },
+    { slug: '/docs/fase/01-fundamentals/types1', label: 'Tipe scalar, inference, casting' },
+    { slug: '/docs/fase/01-fundamentals/types2', label: 'Tuple dan array' },
+    { slug: '/docs/fase/01-fundamentals/strings1', label: 'String dan &str' },
+    { slug: '/docs/fase/01-fundamentals/functions1', label: 'Fungsi dan return value' },
+    { slug: '/docs/fase/01-fundamentals/control_flow1', label: 'if, match, dan if let' },
+    { slug: '/docs/fase/01-fundamentals/loops1', label: 'loop, while, dan for' },
+    { slug: '/docs/fase/01-fundamentals/io1', label: 'Input, output, dan parse' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/ownership1', label: 'Ownership dan move' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/ownership2', label: 'Clone dan Copy' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/ownership3', label: 'Fungsi dan kepemilikan' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/borrowing1', label: 'Referensi immutable' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/borrowing2', label: 'Referensi mutable' }
+  ]}
+/>
+
+## Yang dikerjakan setelah itu
+
+1. Latihan [Beginner 1](/docs/latihan/basics) dan [Beginner 2](/docs/latihan/collections).
+2. Proyek [Word Counter](/docs/proyek/03-word-counter) sebagai program pertama
+   yang benar-benar berguna.
+3. Lanjut ke [Jalur fondasi](/docs/jalur/fundamental) untuk menyelesaikan fase 02
+   sampai 05.
+
+Kalau ada yang terasa membingungkan di fase 02, itu normal. Baca ulang satu
+lesson, jalankan eksperimennya, lalu lanjut. Materi setelah fase 02 mengasumsikan
+aturan borrow sudah kamu pahami, bukan sekadar dihafal.

@@ -1,0 +1,24 @@
+---
+title: 'Fase 07: Modul dan Organisasi Proyek'
+description: 'Sejauh ini hampir semua kode ada di satu file. Fase ini mengajarkan cara memecahnya menjadi modul, mengatur visibilitas, dan memisahkan library dari binary.'
+---
+
+Sejauh ini hampir semua kode ada di satu file. Fase ini mengajarkan cara memecahnya menjadi modul, mengatur visibilitas, dan memisahkan library dari binary.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 07.01 | [Modul inline dan visibilitas](/docs/fase/07-modules-and-crates/modules1) | `mod`, `pub`, `pub(crate)`, `super`, `self`, `crate` |
+| 07.02 | [Modul di file terpisah](/docs/fase/07-modules-and-crates/modules2) | `mod nama;` + `nama.rs`, pohon modul, `pub use` |
+| 07.03 | [Library crate vs binary crate](/docs/fase/07-modules-and-crates/modules3) | `src/lib.rs`, `src/main.rs`, memakai crate sendiri, `use` |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `modules1` — bisa menulis `mod` inline dan mengatur `pub`
+- `modules2` — bisa memecah modul ke beberapa file
+- `modules3` — bisa memakai crate sendiri lewat `use rust_learning_lab::...`
+- `cargo doc --no-deps --open` menampilkan dokumentasi modul `text` dan `math`
+- Paham arti `crate::`, `self::`, dan `super::`
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

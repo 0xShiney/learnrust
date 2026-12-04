@@ -1,0 +1,16 @@
+{
+  "title": "Proyek",
+  "pages": [
+    "index",
+    "01-cli-calculator",
+    "02-file-search",
+    "03-word-counter",
+    "04-json-api-client",
+    "05-concurrent-file-processor",
+    "06-async-task-runner",
+    "07-tcp-chat-server",
+    "08-rest-api",
+    "09-postgres-crud",
+    "10-final-project"
+  ]
+}

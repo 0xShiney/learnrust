@@ -1,0 +1,21 @@
+{
+  "name": "learnrust",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rust Learning Lab: 16 phases of runnable lessons, exercises and projects, plus the website that documents them.",
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd web dev",
+    "build": "bun run --cwd web build",
+    "preview": "bun run --cwd web preview",
+    "check": "bun run --cwd web check",
+    "links:check": "bun run --cwd web links:check",
+    "docs:build": "bun run --cwd web docs:build"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}

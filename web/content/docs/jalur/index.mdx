@@ -1,0 +1,49 @@
+---
+title: Jalur belajar
+description: Empat jalur dengan isi materi yang sama, berbeda pada titik mulai dan titik berhenti.
+---
+
+Semua jalur memakai lesson yang sama. Yang berbeda adalah titik mulai, kedalaman
+yang disarankan, dan kapan kamu berhenti untuk membangun sesuatu sendiri.
+
+<Cards>
+  <Card title="Baru mulai" href="/docs/jalur/pemula">
+    Belum pernah menulis Rust. Fase 01 sampai awal fase 02.
+  </Card>
+  <Card title="Fondasi Rust" href="/docs/jalur/fundamental">
+    Fase 01 sampai 05: tipe, enum, Result, dan error type sendiri.
+  </Card>
+  <Card title="Menengah" href="/docs/jalur/menengah">
+    Fase 06 sampai 12: trait, smart pointer, concurrency, async, jaringan.
+  </Card>
+  <Card title="Praktik" href="/docs/jalur/praktik">
+    Fase 12 sampai 15 dan proyek: REST API, PostgreSQL, proyek akhir.
+  </Card>
+</Cards>
+
+## Urutan yang disarankan
+
+Urutan resmi repo ini, kalau kamu ingin mengerjakan semuanya:
+
+1. **00 → 01.** Pastikan `cargo run --example hello1` berhasil lebih dulu.
+2. **02.** Jangan lanjut sebelum aturan borrow terasa wajar. Ini fondasi semua
+   fase berikutnya.
+3. **03 → 04.** Kumpulkan kosakata tipe dan pola.
+4. **05.** Biasakan `Result` dan `?`; hindari `unwrap()` pada input.
+5. **06 → 07.** Trait, generic, lifetime, lalu memecah kode ke modul.
+6. **08.** Tulis test untuk kode fase 03 sampai 06 milikmu sendiri.
+7. **09 → 10.** Pahami kapan butuh `Rc`, `RefCell`, atau `Mutex`, dan kapan tidak.
+8. **11.** Async butuh kesabaran; kerjakan `tokio1` sampai `tokio16` berurutan.
+9. **12 → 14.** Dari socket ke HTTP ke REST API.
+10. **15.** Macro, `Pin`, `unsafe`, FFI, performa.
+11. **`projects/`.** Kerjakan minimal proyek 1, 3, 8, dan 10.
+
+Progres tiap jalur bisa kamu tandai per lesson. Penandanya disimpan di browser
+ini (localStorage), jadi tidak perlu akun.
+
+## Kalau waktumu terbatas
+
+Baca fase 02, 04, dan 05 dengan urutan itu. Tiga fase tersebut menjelaskan
+sebagian besar keputusan desain yang akan kamu temui di kode Rust orang lain:
+siapa yang memiliki data, bagaimana bentuk datanya, dan bagaimana kegagalan
+dilaporkan.

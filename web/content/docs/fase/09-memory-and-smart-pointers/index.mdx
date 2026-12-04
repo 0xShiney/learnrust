@@ -1,0 +1,30 @@
+---
+title: 'Fase 09: Memori dan Smart Pointer'
+description: 'Rust memberi kamu tipe yang mengekspresikan strategi kepemilikan yang lebih rumit: berbagi (Rc, Arc), mutasi di balik referensi immutable (Cell, RefCell), dan heap indirection (Box).'
+---
+
+Rust memberi kamu tipe yang mengekspresikan strategi kepemilikan yang lebih rumit: berbagi (`Rc`, `Arc`), mutasi di balik referensi immutable (`Cell`, `RefCell`), dan heap indirection (`Box`).
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 09.01 | [`Box<T>`](/docs/fase/09-memory-and-smart-pointers/box1) | alokasi heap, `Box<T>`, recursive type, `Box<dyn Trait>` |
+| 09.02 | [`Rc<T>`](/docs/fase/09-memory-and-smart-pointers/rc1) | reference counting, shared ownership, `Rc::clone`, `strong_count` |
+| 09.03 | [`RefCell<T>` dan interior mutability](/docs/fase/09-memory-and-smart-pointers/refcell1) | interior mutability, `borrow`/`borrow_mut`, panic runtime, `Cell` |
+| 09.04 | [`Rc<RefCell<T>>`](/docs/fase/09-memory-and-smart-pointers/rc_refcell1) | kombinasi shared ownership + interior mutability, graph sederhana |
+| 09.05 | [Reference cycle dan `Weak<T>`](/docs/fase/09-memory-and-smart-pointers/weak1) | kebocoran karena siklus, `Weak`, `upgrade`, relasi parent-child |
+| 09.06 | [`Deref` dan `Drop`](/docs/fase/09-memory-and-smart-pointers/deref_drop1) | deref coercion, `Deref`/`DerefMut`, `Drop`, urutan drop |
+| 09.07 | [`Arc<Mutex<T>>`](/docs/fase/09-memory-and-smart-pointers/mutex_arc1) | shared ownership antar-thread, mutual exclusion, `lock`, deadlock |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `box1` — bisa membuat linked list/recursive enum dengan `Box`
+- `rc1` — bisa menjelaskan `strong_count` bertambah/berkurang
+- `refcell1` — bisa memicu dan memperbaiki panic `already borrowed`
+- `rc_refcell1` — bisa membuat dua pemilik yang sama-sama bisa mengubah nilai
+- `weak1` — bisa memutus reference cycle dan membuktikan memori dibebaskan
+- `deref_drop1` — bisa menjelaskan urutan drop dan `Deref` coercion
+- `mutex_arc1` — bisa membagi counter mutable antar-thread dengan aman
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

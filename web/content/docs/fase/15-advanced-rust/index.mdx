@@ -1,0 +1,30 @@
+---
+title: 'Fase 15: Advanced Rust'
+description: 'Topik yang membuat Rust terasa "dalam": macro, pinning, unsafe yang terkendali, FFI, layout memori, dan praktik produksi.'
+---
+
+Topik yang membuat Rust terasa "dalam": macro, pinning, unsafe yang terkendali, FFI, layout memori, dan praktik produksi.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 15.01 | [Declarative macro (`macro_rules!`)](/docs/fase/15-advanced-rust/macros1) | macro_rules, fragment specifier, hygiene, `$crate` |
+| 15.02 | [Macro lanjutan dan kapan menghindarinya](/docs/fase/15-advanced-rust/macros2) | repetisi `$(...)*`, separator, rekursi macro, scope (`#[macro_export]`) |
+| 15.03 | [Build script (`build.rs`)](/docs/fase/15-advanced-rust/build1) | `build.rs`, `cargo:rustc-env`, `rerun-if-changed`, `OUT_DIR` |
+| 15.04 | [`Pin` dan `Unpin`](/docs/fase/15-advanced-rust/pin1) | self-referential, `Pin<P>`, `Unpin`, `Box::pin`, kenapa async butuh Pin |
+| 15.05 | [Unsafe Rust yang terkendali](/docs/fase/15-advanced-rust/unsafe1) | raw pointer, `unsafe fn`, invariant, `// SAFETY:`, `get_unchecked` |
+| 15.06 | [FFI dan layout memori](/docs/fase/15-advanced-rust/ffi_layout1) | `extern "C"`, `#[repr(C)]`, `size_of`/`align_of`, `repr(transparent)` |
+| 15.07 | [Mengukur performa sebelum optimasi](/docs/fase/15-advanced-rust/perf1) | pengukuran, `std::hint::black_box`, alokasi, iterator vs loop |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `macros1` — bisa menulis macro dengan satu dan beberapa argumen
+- `macros2` — bisa memakai repetisi untuk N argumen
+- `build1` — paham kapan build script dijalankan ulang
+- `pin1` — bisa menjelaskan kenapa `Box::pin` dipakai untuk future
+- `unsafe1` — bisa menulis `unsafe` dengan komentar `// SAFETY:`
+- `ffi_layout1` — bisa menjelaskan kenapa `repr(C)` penting untuk FFI
+- `perf1` — bisa mengukur sebelum dan sesudah optimasi
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).

@@ -1,0 +1,64 @@
+---
+title: Jalur fondasi
+description: Fase 01 sampai 05 untuk yang ingin aturan tipe, ownership, dan error handling-nya benar-benar jelas.
+---
+
+## Untuk siapa
+
+Kamu sudah bisa menulis fungsi dan loop, mungkin di bahasa lain, dan ingin
+memahami aturan Rust alih-alih menebaknya.
+
+## Prasyarat
+
+`cargo run --example hello1` berhasil, dan kamu sudah membaca
+[Program Rust pertama](/docs/mulai/program-pertama).
+
+## Yang akan kamu bisa
+
+Memodelkan data dengan `struct` dan `enum`, memakai `match` tanpa `if` berlapis,
+menulis `Result` dan `?`, serta membuat error type sendiri dengan `Display` dan
+`From`.
+
+## Urutan lesson
+
+<PathProgress
+  items={[
+    { slug: '/docs/fase/01-fundamentals/types1', label: 'Tipe scalar dan casting' },
+    { slug: '/docs/fase/01-fundamentals/strings1', label: 'String dan &str' },
+    { slug: '/docs/fase/01-fundamentals/functions1', label: 'Fungsi dan ekspresi' },
+    { slug: '/docs/fase/01-fundamentals/control_flow1', label: 'if, match, if let' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/ownership2', label: 'Clone dan Copy' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/borrowing3', label: 'Borrow dan fungsi' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/lifetimes1', label: 'Lifetime dasar' },
+    { slug: '/docs/fase/02-ownership-and-borrowing/lifetimes2', label: 'Lifetime di struct' },
+    { slug: '/docs/fase/03-data-types-and-collections/vec1', label: 'Vec' },
+    { slug: '/docs/fase/03-data-types-and-collections/hashmap1', label: 'HashMap' },
+    { slug: '/docs/fase/03-data-types-and-collections/hashset1', label: 'HashSet' },
+    { slug: '/docs/fase/03-data-types-and-collections/iterators1', label: 'Iterator' },
+    { slug: '/docs/fase/03-data-types-and-collections/sorting1', label: 'Sorting' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/structs1', label: 'Struct dan impl' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/structs2', label: 'Struct lanjutan' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/enums1', label: 'Enum dan data' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/option1', label: 'Option' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/pattern1', label: 'Pattern matching' },
+    { slug: '/docs/fase/04-structs-enums-and-pattern-matching/modeling1', label: 'Memodelkan state' },
+    { slug: '/docs/fase/05-error-handling/result1', label: 'Result' },
+    { slug: '/docs/fase/05-error-handling/question1', label: 'Operator ?' },
+    { slug: '/docs/fase/05-error-handling/custom_error1', label: 'Error type sendiri' },
+    { slug: '/docs/fase/05-error-handling/anyhow_thiserror1', label: 'anyhow dan thiserror' },
+    { slug: '/docs/fase/05-error-handling/panic1', label: 'Kapan panic' }
+  ]}
+/>
+
+## Yang dikerjakan setelah itu
+
+1. Latihan [Ownership](/docs/latihan/ownership) dan [Data](/docs/latihan/data).
+2. Proyek [CLI Calculator](/docs/proyek/01-cli-calculator): parser, error, dan test.
+3. Lanjut ke [Jalur menengah](/docs/jalur/menengah).
+
+## Kalau kamu mengajar
+
+Fase 05 sering disalahpahami sebagai "cara memakai `?`". Yang lebih penting:
+memilih antara error yang bisa dipulihkan (`Result`) dan bug yang tidak
+seharusnya terjadi (`panic!`), lalu memutuskan siapa yang bertanggung jawab
+melaporkannya.

@@ -1,0 +1,26 @@
+---
+title: 'Fase 08: Testing dan Debugging'
+description: 'Kode yang tidak pernah dites adalah kode yang belum diketahui benar. Rust menyediakan testing sebagai bagian dari cargo, bukan tambahan.'
+---
+
+Kode yang tidak pernah dites adalah kode yang belum diketahui benar. Rust menyediakan testing sebagai bagian dari `cargo`, bukan tambahan.
+
+## Lesson
+
+| # | Lesson | Konsep |
+| --- | --- | --- |
+| 08.01 | [Unit test](/docs/fase/08-testing-and-debugging/tests1) | `#[test]`, `assert!`, `assert_eq!`, `#[cfg(test)]`, `mod tests` |
+| 08.02 | [Menguji kasus error dan panic](/docs/fase/08-testing-and-debugging/tests2) | `#[should_panic]`, `matches!`, table-driven test, helper |
+| 08.03 | [Test async](/docs/fase/08-testing-and-debugging/tests3) | `#[tokio::test]`, `flavor`, timeout pada test, test konkurensi |
+| 08.04 | [Debugging dengan `dbg!` dan `tracing`](/docs/fase/08-testing-and-debugging/debug1) | `dbg!`, logging terstruktur, `tracing`, level log, `RUST_LOG` |
+
+## Yang bisa kamu lakukan setelah fase ini
+
+- `tests1` — bisa menulis unit test dan menjalankannya hanya untuk satu file
+- `tests2` — bisa menguji kasus error dan panic
+- `tests3` — bisa menulis test async dengan `#[tokio::test]`
+- `debug1` — bisa memakai `dbg!` dan mengatur `RUST_LOG`
+- `integration_test` — test terhadap API publik library berjalan hijau
+- `cargo test --doc` hijau (doc test di `src/lib.rs`)
+
+Ingin melihat semua fase sekaligus? Buka [daftar fase](/docs/fase).
